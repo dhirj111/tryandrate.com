@@ -1,0 +1,44 @@
+{
+  "name": "tryandrate.com",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "hash-password": "node scripts/hash-password.ts",
+    "backup-db": "node scripts/backup-db.ts"
+  },
+  "dependencies": {
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-link": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/extension-table-cell": "^3.35.2",
+    "@tiptap/extension-table-header": "^3.35.2",
+    "@tiptap/extension-table-row": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "argon2": "^0.45.2",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.89.0",
+    "mongoose": "^9.13.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanitize-html": "^2.18.2",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "typescript": "^5"
+  }
+}
