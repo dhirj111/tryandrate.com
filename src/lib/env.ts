@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getSiteUrl } from "./site-url";
 
 const emptyToUndefined = (val: unknown) =>
   typeof val === "string" && val.trim() === "" ? undefined : val;
@@ -92,6 +93,8 @@ export function getEnv(): ServerEnv {
   }
 
   const env = parsed.data;
+  // Validate canonical site URL (fails production build if missing, localhost, or non-HTTPS)
+  env.NEXT_PUBLIC_SITE_URL = getSiteUrl();
 
   if (
     env.NODE_ENV === "production" &&

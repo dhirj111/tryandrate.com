@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getPublicArticles } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
+
+export const revalidate = 120;
 
 function escapeXml(str: string): string {
   return str
@@ -12,7 +14,7 @@ function escapeXml(str: string): string {
 }
 
 export async function GET() {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   let articles: Awaited<ReturnType<typeof getPublicArticles>>["articles"] = [];
   try {
     const res = await getPublicArticles({ page: 1, limit: 50 });

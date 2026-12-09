@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteConfigData } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
   const override = config.staticPages["cookie-policy"];
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
     title: override?.seoTitle || "Cookie Policy",
     description:
       override?.metaDescription ||
-      "How TryAndRate uses essential browser storage, Google Analytics 4 with Consent Mode v2, and advertising cookies.",
+      "Details on how TryAndRate uses essential browser storage, Google Analytics 4 with Consent Mode v2, and optional advertising cookies.",
     alternates: { canonical: `${siteUrl}/cookie-policy` },
   };
 }

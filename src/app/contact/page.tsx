@@ -3,19 +3,21 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
 import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export function generateMetadata(): Metadata {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: "Contact Us",
+    title: "Contact TryAndRate",
     description:
-      "Send questions, editorial corrections, or feedback to the TryAndRate team.",
+      "Send questions, editorial corrections, or feedback to the TryAndRate team using our contact form or listed email address.",
     alternates: { canonical: `${siteUrl}/contact` },
   };
 }
 
 export default function ContactPage() {
   const env = getEnv();
+  const siteUrl = getSiteUrl();
 
   return (
     <>
@@ -24,12 +26,12 @@ export default function ContactPage() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: env.NEXT_PUBLIC_SITE_URL },
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
             {
               "@type": "ListItem",
               position: 2,
               name: "Contact",
-              item: `${env.NEXT_PUBLIC_SITE_URL}/contact`,
+              item: `${siteUrl}/contact`,
             },
           ],
         }}

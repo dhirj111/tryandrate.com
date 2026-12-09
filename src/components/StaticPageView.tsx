@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { JsonLd } from "./JsonLd";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 interface StaticPageViewProps {
   title: string;
@@ -18,7 +18,7 @@ export function StaticPageView({
   overrideHtml,
   children,
 }: StaticPageViewProps) {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
 
   return (
     <>

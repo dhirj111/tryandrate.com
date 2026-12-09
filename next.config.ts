@@ -28,8 +28,6 @@ const cspDirectives = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  cacheComponents: true,
-  partialPrefetching: true,
   poweredByHeader: false,
   async headers() {
     return [

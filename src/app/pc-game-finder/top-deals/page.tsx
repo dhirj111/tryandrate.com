@@ -3,20 +3,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GameFinderClient } from "@/components/GameFinderClient";
 import { JsonLd } from "@/components/JsonLd";
-import { getEnv } from "@/lib/env";
+import { TOP_DEALS_INDEXABLE } from "@/config/site-flags";
+import { getSiteUrl } from "@/lib/site-url";
 
 export function generateMetadata(): Metadata {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: "Top PC Game Deals Now (USD)",
+    title: "Top PC Game Deals (USD)",
     description:
-      "Curated live PC game discounts in USD ranked by Deal Rating across authorized digital storefronts.",
+      "Browse live PC game discounts in USD ranked by Deal Rating, discount percentage, or price across authorized digital storefronts.",
     alternates: { canonical: `${siteUrl}/pc-game-finder/top-deals` },
+    ...(!TOP_DEALS_INDEXABLE ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
 export default function TopDealsPage() {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return (
     <>
       <JsonLd
@@ -51,9 +53,21 @@ export default function TopDealsPage() {
 
         <header style={{ maxWidth: "740px", marginBottom: "1.5rem" }}>
           <h1>Top PC Game Deals Now (USD)</h1>
+          <p className="muted" style={{ fontSize: "1.05rem" }}>
+            This feed lists active PC game promotions across authorized digital
+            storefronts, ranked by CheapShark&rsquo;s Deal Rating by default.
+            Deal Rating weighs discount percentage, current USD sale price,
+            historical lowest price, and review scores so standout discounts
+            appear near the top.
+          </p>
           <p className="muted">
-            Live PC game discounts ranked by CheapShark Deal Rating. Filter by
-            maximum USD price, storefront, or minimum discount percentage.
+            Results are refreshed from CheapShark and cached for roughly 10
+            minutes to keep browsing responsive. Use the filter bar below to
+            narrow deals by a single storefront, set a maximum USD budget,
+            require a minimum discount percentage (25%, 50%, or 75%+), or
+            re-sort by lowest price, Metacritic score, Steam reviews, or
+            recently updated offers. Click &ldquo;All stores&rdquo; on any card
+            to compare that game across every tracked storefront before buying.
           </p>
         </header>
 

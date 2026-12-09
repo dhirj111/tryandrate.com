@@ -87,6 +87,8 @@ scripts/
 
 ## 4. Voroa Deployment & Hosting Guide
 
+> **Important (`NEXT_PUBLIC_*` build-time inlining):** Next.js inlines `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_ENABLED`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_ADSENSE_ENABLED`, and `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` **at build time**. On Voroa (or any host), set these environment variables **before** `npm run build` runs. In fact, `npm run build` will intentionally fail if `NEXT_PUBLIC_SITE_URL` is missing, points to `localhost`, or does not use `https://`.
+
 - **Build command:** `npm ci && npm run build`
 - **Start command:** Because `output: "standalone"` is enabled in `next.config.ts`, copy `.next/static` into `.next/standalone/.next/static` (and `public/` into `.next/standalone/public`) or run:
   ```bash

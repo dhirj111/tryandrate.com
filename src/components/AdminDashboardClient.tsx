@@ -212,15 +212,21 @@ export function AdminDashboardClient({ adminEmail }: { adminEmail: string }) {
   }, []);
 
   useEffect(() => {
-    void loadOverview();
+    const t = setTimeout(() => {
+      void loadOverview();
+    }, 0);
+    return () => clearTimeout(t);
   }, [loadOverview]);
 
   useEffect(() => {
-    if (tab === "articles") void loadArticles();
-    if (tab === "media") void loadMedia();
-    if (tab === "homepage") void loadSiteConfig();
-    if (tab === "contacts") void loadContacts();
-    if (tab === "author") void loadAuthor();
+    const t = setTimeout(() => {
+      if (tab === "articles") void loadArticles();
+      if (tab === "media") void loadMedia();
+      if (tab === "homepage") void loadSiteConfig();
+      if (tab === "contacts") void loadContacts();
+      if (tab === "author") void loadAuthor();
+    }, 0);
+    return () => clearTimeout(t);
   }, [tab, loadArticles, loadMedia, loadSiteConfig, loadContacts, loadAuthor]);
 
   const startNewArticle = () => {

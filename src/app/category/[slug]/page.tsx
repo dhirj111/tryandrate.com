@@ -4,7 +4,9 @@ import Link from "next/link";
 import { getPublicArticles, getSiteConfigData } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
+
+export const revalidate = 120;
 
 export async function generateMetadata({
   params,
@@ -12,15 +14,20 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const config = await getSiteConfigData();
+  const [config, { total }] = await Promise.all([
+    getSiteConfigData(),
+    getPublicArticles({ page: 1, limit: 1, categorySlug: slug }),
+  ]);
   const cat = config.featuredCategories.find((c) => c.slug === slug);
   const name = cat?.name ?? slug.replace(/-/g, " ");
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: `${name} Guides`,
+    title: `${name} Articles`,
     description:
-      cat?.description || `Consumer guides and articles filed under ${name}.`,
+      cat?.description ||
+      `Read hands-on reviews, guides, and consumer comparisons filed under ${name} on TryAndRate.`,
     alternates: { canonical: `${siteUrl}/category/${slug}` },
+    ...(total === 0 ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -86,7 +93,7 @@ export default async function CategoryPage({
   const config = await getSiteConfigData();
   const cat = config.featuredCategories.find((c) => c.slug === slug);
   const name = cat?.name ?? slug.replace(/-/g, " ");
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
 
   return (
     <>

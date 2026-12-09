@@ -1,13 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 
-export function SiteFooter() {
-  const [year, setYear] = useState(2026);
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+export function SiteFooter({ year = 2026 }: { year?: number }) {
 
   const openCookieSettings = () => {
     window.dispatchEvent(new CustomEvent("tryandrate:open-cookie-settings"));

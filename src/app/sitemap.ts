@@ -1,15 +1,25 @@
 import type { MetadataRoute } from "next";
-import { getAllPublicArticleSlugs, getSiteConfigData } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import {
+  getAllPublicArticleSlugs,
+  getAuthorProfileData,
+  getNonEmptyCategorySlugs,
+  getSiteConfigData,
+} from "@/lib/articles";
+import { getSiteUrl } from "@/lib/site-url";
+import { TOP_DEALS_INDEXABLE } from "@/config/site-flags";
+
+export const revalidate = 120;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "daily", priority: 1.0 },
     { url: `${siteUrl}/food-ingredients-checker`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/pc-game-finder`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${siteUrl}/pc-game-finder/top-deals`, changeFrequency: "hourly", priority: 0.8 },
+    ...(TOP_DEALS_INDEXABLE
+      ? [{ url: `${siteUrl}/pc-game-finder/top-deals`, changeFrequency: "hourly" as const, priority: 0.8 }]
+      : []),
     { url: `${siteUrl}/blog`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/editorial-policy`, changeFrequency: "monthly", priority: 0.5 },
@@ -22,11 +32,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let articleRoutes: MetadataRoute.Sitemap = [];
   let categoryRoutes: MetadataRoute.Sitemap = [];
+  let authorRoutes: MetadataRoute.Sitemap = [];
 
   try {
-    const [slugs, config] = await Promise.all([
+    const [slugs, config, nonEmptyCats, author] = await Promise.all([
       getAllPublicArticleSlugs(),
       getSiteConfigData(),
+      getNonEmptyCategorySlugs(),
+      getAuthorProfileData("editorial"),
     ]);
 
     articleRoutes = slugs.map((item) => ({
@@ -36,14 +49,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    categoryRoutes = config.featuredCategories.map((cat) => ({
-      url: `${siteUrl}/category/${cat.slug}`,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
+    categoryRoutes = config.featuredCategories
+      .filter((cat) => nonEmptyCats.has(cat.slug.toLowerCase()))
+      .map((cat) => ({
+        url: `${siteUrl}/category/${cat.slug}`,
+        changeFrequency: "weekly",
+        priority: 0.6,
+      }));
+
+    if (author && author.name.trim().length > 0) {
+      authorRoutes = [
+        {
+          url: `${siteUrl}/author/${author.slug}`,
+          changeFrequency: "monthly",
+          priority: 0.4,
+        },
+      ];
+    }
   } catch {
     // Allow build without live MongoDB
   }
 
-  return [...staticRoutes, ...categoryRoutes, ...articleRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...authorRoutes, ...articleRoutes];
 }

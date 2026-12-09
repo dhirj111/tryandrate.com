@@ -97,8 +97,8 @@ export function GameFinderClient({
   useEffect(() => {
     const q = titleQuery.trim();
     if (q.length < 3 || initialDealsOnly) {
-      setLiveGameSuggestions([]);
-      return;
+      const clearTimer = setTimeout(() => setLiveGameSuggestions([]), 0);
+      return () => clearTimeout(clearTimer);
     }
     const timer = setTimeout(() => {
       fetch(`/api/games?mode=search&title=${encodeURIComponent(q)}`)
@@ -221,12 +221,15 @@ export function GameFinderClient({
 
   useEffect(() => {
     const initialTitle = searchParams.get("title");
-    if (initialTitle && !initialDealsOnly) {
-      setTitleQuery(initialTitle);
-      void searchGames(initialTitle);
-    } else {
-      void loadDeals(0);
-    }
+    const timer = setTimeout(() => {
+      if (initialTitle && !initialDealsOnly) {
+        setTitleQuery(initialTitle);
+        void searchGames(initialTitle);
+      } else {
+        void loadDeals(0);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
   }, [searchParams, initialDealsOnly, searchGames, loadDeals]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {

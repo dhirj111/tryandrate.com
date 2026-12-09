@@ -3,16 +3,17 @@ import Link from "next/link";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteConfigData } from "@/lib/articles";
 import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
   const override = config.staticPages["privacy-policy"];
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
     title: override?.seoTitle || "Privacy Policy",
     description:
       override?.metaDescription ||
-      "How TryAndRate handles analytics, contact form submissions, third-party data requests, and your privacy rights.",
+      "Learn how TryAndRate handles analytics consent, contact form submissions, third-party food and game API lookups, and your GDPR privacy rights.",
     alternates: { canonical: `${siteUrl}/privacy-policy` },
   };
 }

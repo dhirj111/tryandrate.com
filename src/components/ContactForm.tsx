@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
 export function ContactForm() {
@@ -9,13 +9,13 @@ export function ContactForm() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
-  const [formLoadedAt, setFormLoadedAt] = useState<number>(0);
+  const formLoadedAtRef = useRef<number>(0);
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
-    setFormLoadedAt(Date.now());
+    formLoadedAtRef.current = Date.now();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -33,7 +33,7 @@ export function ContactForm() {
           subject,
           message,
           website,
-          formLoadedAt: formLoadedAt || Date.now(),
+          formLoadedAt: formLoadedAtRef.current || Date.now(),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -74,7 +74,7 @@ export function ContactForm() {
           className="btn btn-secondary"
           onClick={() => {
             setStatus("idle");
-            setFormLoadedAt(Date.now());
+            formLoadedAtRef.current = Date.now();
           }}
         >
           Send another message

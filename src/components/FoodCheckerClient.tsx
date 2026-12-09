@@ -224,13 +224,17 @@ export function FoodCheckerClient() {
   useEffect(() => {
     const initialBarcode = searchParams.get("barcode");
     const initialQ = searchParams.get("q");
-    if (initialBarcode) {
-      setInputVal(initialBarcode);
-      void lookupBarcode(initialBarcode);
-    } else if (initialQ) {
-      setInputVal(initialQ);
-      void searchByName(initialQ);
-    }
+    if (!initialBarcode && !initialQ) return;
+    const timer = setTimeout(() => {
+      if (initialBarcode) {
+        setInputVal(initialBarcode);
+        void lookupBarcode(initialBarcode);
+      } else if (initialQ) {
+        setInputVal(initialQ);
+        void searchByName(initialQ);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
   }, [searchParams, lookupBarcode, searchByName]);
 
   const stopCamera = useCallback(() => {

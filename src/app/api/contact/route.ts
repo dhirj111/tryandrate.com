@@ -3,6 +3,7 @@ import { z } from "zod";
 import { connectDB } from "@/lib/db";
 import { ContactSubmission } from "@/models/ContactSubmission";
 import { checkRateLimit, getClientIp, hashIp } from "@/lib/rate-limit";
+import { getEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
 
 const contactSchema = z.object({
@@ -63,15 +64,29 @@ export async function POST(request: Request) {
       );
     }
 
-    await connectDB();
-    await ContactSubmission.create({
-      name,
-      email,
-      subject,
-      message,
-      ipHash,
-      status: "unread",
-    });
+    try {
+      await connectDB();
+      await ContactSubmission.create({
+        name,
+        email,
+        subject,
+        message,
+        ipHash,
+        status: "unread",
+      });
+    } catch (dbErr) {
+      logger.error("Contact submission DB unavailable", dbErr);
+      const contactEmail = getEnv().CONTACT_EMAIL;
+      const emailHint = contactEmail
+        ? ` You can also email us directly at ${contactEmail}.`
+        : "";
+      return NextResponse.json(
+        {
+          error: `Our message inbox is temporarily unavailable. Please try again later.${emailHint}`,
+        },
+        { status: 503 }
+      );
+    }
 
     logger.info("Contact submission stored", { ipHash });
     return NextResponse.json({ ok: true });

@@ -1,4 +1,3 @@
-import { cacheLife, cacheTag } from "next/cache";
 import { connectDB } from "./db";
 import { Article, type IArticle } from "@/models/Article";
 import { SiteConfig, type ISiteConfig } from "@/models/SiteConfig";
@@ -137,10 +136,6 @@ export async function getPublicArticles(options?: {
   page: number;
   totalPages: number;
 }> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 120, expire: 3600 });
-  cacheTag("articles");
-
   const page = Math.max(1, options?.page ?? 1);
   if (isBuildPhase()) {
     return { articles: [], total: 0, page, totalPages: 1 };
@@ -189,10 +184,6 @@ export async function getPublicArticleBySlug(slug: string): Promise<{
   }) | null;
   redirectToSlug: string | null;
 }> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 120, expire: 3600 });
-  cacheTag("articles", `article:${slug}`);
-
   if (isBuildPhase()) {
     return { article: null, redirectToSlug: null };
   }
@@ -235,10 +226,6 @@ export async function getRelatedArticles(
   categorySlug: string,
   limit = 3
 ): Promise<PublicArticleSummary[]> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 180, expire: 3600 });
-  cacheTag("articles");
-
   if (isBuildPhase()) {
     return [];
   }
@@ -263,10 +250,6 @@ export async function getRelatedArticles(
 export async function getAllPublicArticleSlugs(): Promise<
   { slug: string; updatedAt: Date }[]
 > {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 120, expire: 3600 });
-  cacheTag("articles");
-
   if (isBuildPhase()) {
     return [];
   }
@@ -287,6 +270,56 @@ export async function getAllPublicArticleSlugs(): Promise<
   }));
 }
 
+/**
+ * Returns public article titles & slugs for a specific list of planned slugs.
+ * Used by RelatedGuides so tool pages only link to articles that actually exist.
+ */
+export async function getPublicArticlesBySlugs(
+  slugs: string[]
+): Promise<{ slug: string; title: string }[]> {
+  if (isBuildPhase() || slugs.length === 0) {
+    return [];
+  }
+
+  try {
+    await connectDB();
+  } catch {
+    return [];
+  }
+
+  const docs = await Article.find({
+    slug: { $in: slugs.map((s) => s.toLowerCase()) },
+    ...publicArticleFilter(new Date()),
+  })
+    .select("slug title")
+    .lean();
+
+  const bySlug = new Map(docs.map((d) => [d.slug, d.title]));
+  return slugs
+    .map((s) => {
+      const title = bySlug.get(s.toLowerCase());
+      return title ? { slug: s.toLowerCase(), title } : null;
+    })
+    .filter((x): x is { slug: string; title: string } => x !== null);
+}
+
+/**
+ * Returns only categories that have at least 1 currently public article.
+ * Prevents empty category pages from appearing on the homepage or in sitemap.xml.
+ */
+export async function getNonEmptyCategorySlugs(): Promise<Set<string>> {
+  if (isBuildPhase()) {
+    return new Set();
+  }
+  try {
+    await connectDB();
+  } catch {
+    return new Set();
+  }
+  const slugs = await Article.distinct("categorySlug", publicArticleFilter(new Date()));
+  return new Set(slugs.map((s) => String(s).toLowerCase()));
+}
+
 export async function getSiteConfigData(): Promise<{
   heroTitle: string;
   heroSubtitle: string;
@@ -301,10 +334,6 @@ export async function getSiteConfigData(): Promise<{
     { title: string; seoTitle: string; metaDescription: string; contentHtml: string; updatedAt: string }
   >;
 }> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
-  cacheTag("site-config");
-
   if (isBuildPhase()) {
     return DEFAULT_SITE_CONFIG;
   }
@@ -360,10 +389,6 @@ export async function getAuthorProfileData(slug = "editorial"): Promise<{
   photoMediaId: string | null;
   links: { label: string; url: string }[];
 } | null> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
-  cacheTag("author-profile");
-
   if (isBuildPhase()) {
     return null;
   }

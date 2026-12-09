@@ -2,28 +2,34 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  getNonEmptyCategorySlugs,
   getPublicArticles,
   getSiteConfigData,
   type PublicArticleSummary,
 } from "@/lib/articles";
 import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 import { HomeQuickTools } from "@/components/HomeQuickTools";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 
+export const revalidate = 120;
+
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
-  const env = getEnv();
+  const siteUrl = getSiteUrl();
   return {
-    title: config.homepageSeoTitle,
+    title: {
+      absolute: config.homepageSeoTitle,
+    },
     description: config.homepageMetaDescription,
     alternates: {
-      canonical: env.NEXT_PUBLIC_SITE_URL,
+      canonical: siteUrl,
     },
     openGraph: {
       title: config.homepageSeoTitle,
       description: config.homepageMetaDescription,
-      url: env.NEXT_PUBLIC_SITE_URL,
+      url: siteUrl,
       type: "website",
     },
   };
@@ -104,13 +110,17 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const [config, featuredData] = await Promise.all([
+  const [config, featuredData, nonEmptyCatSlugs] = await Promise.all([
     getSiteConfigData(),
     getPublicArticles({ page: 1, limit: 3, featuredOnly: true }),
+    getNonEmptyCategorySlugs(),
   ]);
 
   const env = getEnv();
-  const siteUrl = env.NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
+  const visibleCategories = config.featuredCategories.filter((c) =>
+    nonEmptyCatSlugs.has(c.slug.toLowerCase())
+  );
 
   const featuredGuides: PublicArticleSummary[] = featuredData.articles;
 
@@ -192,32 +202,34 @@ export default async function HomePage({
           </section>
         )}
 
-        <section className="section-tight" aria-labelledby="categories-heading">
-          <h2 id="categories-heading" style={{ marginBottom: "1.25rem" }}>
-            Browse by Category
-          </h2>
-          <div className="grid-3">
-            {config.featuredCategories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="card"
-                style={{
-                  textDecoration: "none",
-                  color: "inherit",
-                  display: "block",
-                }}
-              >
-                <h3 style={{ color: "var(--color-accent)", marginBottom: "0.4rem" }}>
-                  {cat.name}
-                </h3>
-                <p className="muted small" style={{ margin: 0 }}>
-                  {cat.description}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {visibleCategories.length > 0 && (
+          <section className="section-tight" aria-labelledby="categories-heading">
+            <h2 id="categories-heading" style={{ marginBottom: "1.25rem" }}>
+              Browse by Category
+            </h2>
+            <div className="grid-3">
+              {visibleCategories.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className="card"
+                  style={{
+                    textDecoration: "none",
+                    color: "inherit",
+                    display: "block",
+                  }}
+                >
+                  <h3 style={{ color: "var(--color-accent)", marginBottom: "0.4rem" }}>
+                    {cat.name}
+                  </h3>
+                  <p className="muted small" style={{ margin: 0 }}>
+                    {cat.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="section-tight" aria-labelledby="about-heading">
           <div className="card">

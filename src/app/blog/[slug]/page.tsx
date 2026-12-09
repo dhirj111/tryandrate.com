@@ -11,7 +11,9 @@ import { extractTocAndAddIds, sanitizeArticleHtml } from "@/lib/sanitize";
 import { ArticleCard } from "@/components/ArticleCard";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
+
+export const revalidate = 120;
 
 export async function generateMetadata({
   params,
@@ -24,7 +26,7 @@ export async function generateMetadata({
     return { title: "Article Not Found", robots: { index: false, follow: false } };
   }
 
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   const canonical = article.canonicalUrl || `${siteUrl}/blog/${article.slug}`;
   const ogImageId = article.socialImageId || article.featuredImageId;
 
@@ -76,9 +78,10 @@ export default async function BlogArticlePage({
   const sanitized = sanitizeArticleHtml(article.contentHtml);
   const { html: renderedHtml, toc } = extractTocAndAddIds(sanitized);
 
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${article.slug}`;
-  const authorName = author?.name || "TryAndRate Editorial";
+  const authorConfigured = Boolean(author?.name?.trim());
+  const authorName = authorConfigured ? author!.name : "TryAndRate Editorial";
 
   return (
     <>
@@ -158,7 +161,11 @@ export default async function BlogArticlePage({
               <div className="small muted" style={{ display: "flex", gap: "1rem", flexWrap: "wrap", borderTop: "1px solid var(--color-border)", paddingTop: "0.75rem" }}>
                 <span>
                   By{" "}
-                  <Link href={`/author/${article.authorSlug}`}>{authorName}</Link>
+                  {authorConfigured ? (
+                    <Link href={`/author/${article.authorSlug}`}>{authorName}</Link>
+                  ) : (
+                    <span>{authorName}</span>
+                  )}
                 </span>
                 <span>
                   Published{" "}

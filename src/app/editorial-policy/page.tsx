@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteConfigData } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
   const override = config.staticPages["editorial-policy"];
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
     title: override?.seoTitle || "Editorial Policy",
     description:
       override?.metaDescription ||
-      "How TryAndRate researches, writes, updates, and separates editorial guides from third-party data.",
+      "How TryAndRate writes, reviews, and updates hands-on articles while clearly separating third-party tool data from editorial commentary.",
     alternates: { canonical: `${siteUrl}/editorial-policy` },
   };
 }

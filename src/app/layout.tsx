@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ConsentAndAnalytics } from "@/components/ConsentAndAnalytics";
 import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +22,7 @@ const geistMono = Geist_Mono({
 export function generateMetadata(): Metadata {
   const env = getEnv();
   return {
-    metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
+    metadataBase: new URL(getSiteUrl()),
     title: {
       default: "TryAndRate — Try It. Compare It. Understand It.",
       template: "%s | TryAndRate",
@@ -62,7 +63,7 @@ export default function RootLayout({
           <SiteHeader />
         </Suspense>
         <main id="main-content">{children}</main>
-        <SiteFooter />
+        <SiteFooter year={new Date().getFullYear()} />
         <Suspense fallback={null}>
           <ConsentAndAnalytics
             gaEnabled={env.NEXT_PUBLIC_GA_ENABLED}

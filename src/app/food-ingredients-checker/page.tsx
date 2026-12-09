@@ -2,40 +2,54 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FoodCheckerClient } from "@/components/FoodCheckerClient";
+import { RelatedGuides } from "@/components/RelatedGuides";
 import { JsonLd } from "@/components/JsonLd";
-import { getEnv } from "@/lib/env";
+import { FOOD_PLANNED_GUIDE_SLUGS } from "@/config/editorial-plan";
+import { getSiteUrl } from "@/lib/site-url";
 
 const FAQS = [
   {
     q: "Where does the Food Ingredients Checker get its product data?",
-    a: "All product records are fetched on demand from Open Food Facts, a collaborative, open-data food database licensed under the Open Database License (ODbL).",
+    a: "Product records are fetched on demand from Open Food Facts, a collaborative, non-profit food database licensed under the Open Database License (ODbL). TryAndRate does not mirror or host the full database.",
   },
   {
     q: "Why do some fields say 'Not available in the database'?",
-    a: "Because Open Food Facts relies on community contributions, some products lack full nutrition tables, allergen tags, or NOVA classifications. TryAndRate never guesses or fills in missing fields.",
+    a: "Because Open Food Facts relies on volunteer contributors and manufacturers submitting packaging photos, some entries lack complete nutrition tables, allergen tags, or NOVA classifications. TryAndRate never guesses or fills in missing fields.",
   },
   {
     q: "Does a Nutri-Score or NOVA group mean a food is healthy or safe?",
     a: "No. Nutri-Score summarizes specific nutrient ratios per 100 g, and NOVA classifies the degree of industrial processing. Neither is medical or dietary advice, and neither guarantees allergen safety.",
   },
   {
+    q: "What is the difference between declared allergens and 'may contain' traces?",
+    a: "Declared allergens are intentional ingredients in the recipe. 'May contain' traces warn about potential cross-contact from shared manufacturing lines or facilities.",
+  },
+  {
     q: "Which barcode formats are supported?",
-    a: "You can enter or scan 8-digit (EAN-8), 12-digit (UPC-A), and 13-digit (EAN-13) retail food barcodes. Check digits are validated before querying.",
+    a: "You can enter or scan 8-digit (EAN-8), 12-digit (UPC-A), and 13-digit (EAN-13) retail food barcodes. Check digits are validated locally before querying.",
+  },
+  {
+    q: "Where do I find the barcode on food packaging?",
+    a: "Barcodes are usually printed on the back, bottom, or side panel of boxes, cans, and wrappers as a series of vertical black bars with 8, 12, or 13 digits underneath.",
+  },
+  {
+    q: "Can I use this tool if I have a severe food allergy?",
+    a: "Use this tool only as a quick reference. Community-maintained records can lag behind recipe changes, so always read the physical product packaging before eating.",
   },
 ];
 
 export function generateMetadata(): Metadata {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: "Food Ingredients Checker — Barcode & Nutrition Label Lookup",
+    title: "Food Ingredients Checker",
     description:
-      "Look up packaged food ingredients, allergens, E-number additives, nutrition per 100 g, Nutri-Score, and NOVA processing groups by barcode or name.",
+      "Look up packaged food barcodes or product names to inspect ingredients, allergens, E-number additives, nutrition per 100 g, Nutri-Score, and NOVA group.",
     alternates: { canonical: `${siteUrl}/food-ingredients-checker` },
   };
 }
 
 export default function FoodIngredientsCheckerPage() {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
 
   return (
     <>
@@ -86,10 +100,10 @@ export default function FoodIngredientsCheckerPage() {
         <header style={{ maxWidth: "740px", marginBottom: "1.5rem" }}>
           <h1>Food Ingredients Checker</h1>
           <p className="muted" style={{ fontSize: "1.05rem" }}>
-            Enter or scan a packaged food barcode (EAN-8, UPC-A, or EAN-13) to
-            inspect its ingredients list, declared allergens, E-number
-            additives, nutrition per 100 g, Nutri-Score, and NOVA processing
-            classification.
+            Enter or scan a packaged food barcode (EAN-8, UPC-A, or EAN-13) or
+            search by product name to inspect its ingredients list, declared
+            allergens, E-number additives, nutrition per 100 g, Nutri-Score, and
+            NOVA classification.
           </p>
         </header>
 
@@ -106,62 +120,100 @@ export default function FoodIngredientsCheckerPage() {
         </Suspense>
 
         <div className="prose-container prose" style={{ marginTop: "2.5rem" }}>
-          <h2>How to Interpret Food Label Results</h2>
+          <h2>How the Food Ingredients Checker Works</h2>
           <p>
-            Reading packaged food labels becomes much easier once you separate
-            three distinct questions: what ingredients are listed in order of
-            weight, which allergens or cross-contact traces are declared, and
-            how heavily the product has been formulated.
+            When you enter a barcode or product name, TryAndRate validates the
+            format on our server and queries the{" "}
+            <a
+              href="https://world.openfoodfacts.org"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Food Facts
+            </a>{" "}
+            public API. Individual product lookups are cached temporarily so we
+            respect Open Food Facts&rsquo;s volunteer-run infrastructure, and
+            every field is displayed as recorded in their database without
+            editorial alteration.
           </p>
+
+          <h2>How to Find a Food Barcode</h2>
+          <p>
+            Most packaged groceries carry a printed GS1 barcode on the back,
+            side, or bottom of the container. In North America this is typically
+            a 12-digit <strong>UPC-A</strong> code; in Europe, Asia, and most
+            other regions it is a 13-digit <strong>EAN-13</strong> code or an
+            8-digit <strong>EAN-8</strong> code on small wrappers. You can type
+            the digits directly or use the camera scanner button if your device
+            and browser permit camera access.
+          </p>
+
+          <h2>How to Read Each Result Section</h2>
           <ul>
             <li>
-              <strong>Ingredients order:</strong> Ingredients are listed from
-              highest to lowest weight before cooking or processing.
+              <strong>Product Overview:</strong> Shows the product name, brand,
+              package quantity, and category tags reported for that barcode.
             </li>
             <li>
-              <strong>Allergens vs. traces:</strong> Declared allergens are
-              present in the recipe; &ldquo;may contain&rdquo; traces indicate
-              shared equipment or facility cross-contact risk.
+              <strong>Ingredients Breakdown:</strong> Displays the raw
+              ingredients statement. By labeling convention in most countries,
+              ingredients appear in descending order of weight at the time of
+              manufacture.
             </li>
             <li>
-              <strong>Additives &amp; E-numbers:</strong> E-numbers identify
-              standardized food additives such as emulsifiers, preservatives,
-              acidity regulators, and colors.
+              <strong>Allergens vs. &ldquo;May Contain&rdquo; Traces:</strong>{" "}
+              Declared allergens are ingredients intentionally included in the
+              formula. &ldquo;May contain&rdquo; traces indicate potential
+              cross-contact from shared production equipment or facilities.
+            </li>
+            <li>
+              <strong>Additives &amp; E-Numbers:</strong> Lists recognized
+              food-additive codes (such as E322 lecithins or E330 citric acid)
+              along with their functional role—for example, emulsifier,
+              preservative, acidity regulator, or color.
+            </li>
+            <li>
+              <strong>Nutrition per 100 g / 100 ml:</strong> Standardized values
+              make it easier to compare two products of different serving sizes.
+              Only fields present in the database are shown.
             </li>
           </ul>
 
-          <h2>Related Editorial Guides</h2>
-          <p className="muted small">
-            Explore our plain-language guides to food labels (published in our
-            editorial blog):
+          <h2>What Nutri-Score and NOVA Measure (and Their Limits)</h2>
+          <p>
+            <strong>Nutri-Score</strong> is a front-of-pack summary system
+            ranging from <strong>A</strong> to <strong>E</strong>. According to
+            Open Food Facts documentation, it weighs nutrients to limit (energy,
+            sugars, saturated fat, and salt/sodium) against components to favor
+            (fiber, protein, and fruit, vegetable, or legume content) per 100 g
+            or 100 ml. It does not account for individual dietary needs, portion
+            size, or micronutrients.
           </p>
-          <ul>
-            <li>
-              <Link href="/blog/how-to-read-food-ingredient-labels">
-                How to Read Food Ingredient Labels
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/what-are-food-additives-and-e-numbers">
-                What Are Food Additives and E-Numbers
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/how-to-identify-common-food-allergens">
-                How to Identify Common Food Allergens
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/understanding-nutri-score">
-                Understanding Nutri-Score
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/understanding-nova-groups">
-                Understanding NOVA Groups
-              </Link>
-            </li>
-          </ul>
+          <p>
+            <strong>NOVA</strong> classifies foods into four groups based on the
+            extent and purpose of industrial processing—from Group 1
+            (unprocessed or minimally processed foods) to Group 4
+            (ultra-processed formulations containing industrial additives or
+            extracted substances). A Group 4 classification describes processing
+            method, not whether a food is &ldquo;safe&rdquo; or
+            &ldquo;unsafe.&rdquo;
+          </p>
+
+          <h2>Why Data May Be Missing or Outdated</h2>
+          <p>
+            Open Food Facts is community-contributed. Manufacturers also
+            reformulate recipes or reuse barcodes across regions without
+            updating public databases. Whenever a field is absent, TryAndRate
+            explicitly states <em>&ldquo;Not available in the database&rdquo;</em>{" "}
+            rather than estimating values. This tool is for informational
+            reference only and is not medical or dietary advice—always check the
+            physical label on the package before consuming any product.
+          </p>
+
+          <RelatedGuides
+            heading="Related Food Label Guides"
+            slugs={FOOD_PLANNED_GUIDE_SLUGS}
+          />
 
           <h2>Frequently Asked Questions</h2>
           {FAQS.map((faq) => (

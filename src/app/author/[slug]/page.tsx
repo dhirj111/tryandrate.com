@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAuthorProfileData, getPublicArticles } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
+
+export const revalidate = 120;
 
 export async function generateMetadata({
   params,
@@ -12,12 +14,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const author = await getAuthorProfileData(slug);
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
-  const name = author?.name || "TryAndRate Editorial";
+  const siteUrl = getSiteUrl();
+  const configured = Boolean(author?.name?.trim());
+  const name = configured ? author!.name : "TryAndRate Editorial";
   return {
-    title: `${name} — Author Profile`,
-    description: author?.bio || `Articles written by ${name} on TryAndRate.`,
+    title: `${name} — Author`,
+    description:
+      author?.bio ||
+      `Editorial profile and published consumer reviews by ${name} on TryAndRate.`,
     alternates: { canonical: `${siteUrl}/author/${slug}` },
+    ...(!configured ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

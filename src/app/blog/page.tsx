@@ -4,14 +4,16 @@ import Link from "next/link";
 import { getPublicArticles } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
+
+export const revalidate = 120;
 
 export function generateMetadata(): Metadata {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: "Editorial Blog — Consumer Guides & Explainers",
+    title: "Editorial Blog & Product Reviews",
     description:
-      "Plain-language guides on reading food ingredient labels, understanding E-numbers, comparing PC game prices, and evaluating deals.",
+      "Honest, human-written articles from trying new products, websites, PC games, books, and everyday consumer tools.",
     alternates: { canonical: `${siteUrl}/blog` },
   };
 }
@@ -89,7 +91,7 @@ export default function BlogPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return (
     <>
       <JsonLd

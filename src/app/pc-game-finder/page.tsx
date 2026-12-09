@@ -2,25 +2,39 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GameFinderClient } from "@/components/GameFinderClient";
+import { RelatedGuides } from "@/components/RelatedGuides";
 import { JsonLd } from "@/components/JsonLd";
-import { getEnv } from "@/lib/env";
+import { GAME_PLANNED_GUIDE_SLUGS } from "@/config/editorial-plan";
+import { getSiteUrl } from "@/lib/site-url";
 
 const FAQS = [
   {
     q: "What currency are PC game prices shown in?",
-    a: "All prices on TryAndRate's PC Game Finder are displayed in US Dollars (USD) exactly as reported by CheapShark. We never convert or estimate local currencies.",
+    a: "All prices on TryAndRate's PC Game Finder are displayed in US Dollars (USD) as reported by CheapShark. We never convert or estimate local currencies.",
   },
   {
     q: "How does CheapShark's Deal Rating work?",
-    a: "Deal Rating is a 0–10 score calculated by CheapShark based on discount percentage, current price, historical lowest price, and review metrics.",
+    a: "Deal Rating is a 0–10 score computed by CheapShark based on discount percentage, current sale price, historical lowest price, and review metrics.",
   },
   {
     q: "Are the stores listed official PC game storefronts?",
     a: "CheapShark indexes authorized digital PC storefronts such as Steam, GOG, Humble Store, Green Man Gaming, Fanatical, Epic Games Store, and others.",
   },
   {
+    q: "What does 'Historical Lowest Price' mean?",
+    a: "It shows the lowest recorded USD price for that game in CheapShark's tracking history along with the date it occurred, helping you see whether a current sale matches past lows.",
+  },
+  {
+    q: "Why do prices differ between stores for the same game?",
+    a: "Authorized stores run independent promotional calendars, publisher sales, and store-specific discounts, so the same title can be full price on one store and discounted on another.",
+  },
+  {
+    q: "How often are deals updated?",
+    a: "TryAndRate caches CheapShark responses briefly (around 10 minutes) to keep lookups fast and respect rate limits. Storefront prices can still change at any moment before checkout.",
+  },
+  {
     q: "Does TryAndRate earn a commission from deal links?",
-    a: "Outbound store links route through CheapShark's redirect URL and may earn a commission for CheapShark or its partners at no extra cost to you.",
+    a: "Outbound store links route through CheapShark's redirect URL (cheapshark.com/redirect) and may earn a commission for CheapShark or its partners at no extra cost to you.",
   },
 ];
 
@@ -31,9 +45,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const sp = await searchParams;
   const hasQuery = Object.keys(sp).length > 0;
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: "PC Game Finder — Compare PC Game Prices & Historical Lows (USD)",
+    title: "PC Game Finder",
     description:
       "Search PC games to compare live store prices in USD, discount percentages, Deal Ratings, and historical lowest prices across digital storefronts.",
     alternates: { canonical: `${siteUrl}/pc-game-finder` },
@@ -42,7 +56,7 @@ export async function generateMetadata({
 }
 
 export default function PcGameFinderPage() {
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
 
   return (
     <>
@@ -112,43 +126,73 @@ export default function PcGameFinderPage() {
         </Suspense>
 
         <div className="prose-container prose" style={{ marginTop: "2.5rem" }}>
-          <h2>How to Evaluate a PC Game Deal</h2>
+          <h2>How PC Game Price Comparison Works</h2>
           <p>
-            A large discount percentage alone does not always mean a historic
-            bargain. Before buying, compare the current sale price against the
-            game&rsquo;s <strong>historical lowest price</strong> and check
-            which DRM or launcher key (Steam, Epic, GOG, or publisher client) a
-            storefront provides.
+            TryAndRate&rsquo;s PC Game Finder queries{" "}
+            <a
+              href="https://www.cheapshark.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CheapShark
+            </a>{" "}
+            on our server to gather live promotional pricing across authorized
+            digital PC storefronts. When you search for a title or open a
+            game&rsquo;s store comparison table, all current offers are sorted so
+            the lowest available USD price is highlighted first.
           </p>
 
-          <h2>Related PC Game Buying Guides</h2>
-          <ul>
-            <li>
-              <Link href="/blog/how-to-find-cheap-pc-games">
-                How to Find Cheap PC Games
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/best-ways-to-compare-pc-game-prices">
-                Best Ways to Compare PC Game Prices
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/how-game-deal-ratings-work">
-                How Game Deal Ratings Work
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/how-to-find-historical-lowest-game-prices">
-                How to Find Historical Lowest Game Prices
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/pc-game-buying-guides">
-                PC Game Buying Guides
-              </Link>
-            </li>
-          </ul>
+          <h2>Understanding Deal Ratings &amp; Historical Lowest Prices</h2>
+          <p>
+            A large discount percentage alone does not guarantee that a sale is
+            rare. CheapShark calculates a <strong>Deal Rating</strong> on a
+            0&ndash;10 scale by combining the discount percentage, current sale
+            price, how close the offer is to the game&rsquo;s historical lowest
+            price, and review metrics. Checking the{" "}
+            <strong>Historical Lowest Price</strong> and its date shows whether
+            the current promotion matches previous deep discounts or if the game
+            frequently drops lower during seasonal sales.
+          </p>
+
+          <h2>Why Prices Differ Between Storefronts</h2>
+          <p>
+            Digital PC stores such as Steam, GOG, Humble Store, Green Man
+            Gaming, Fanatical, and Epic Games Store run independent promotional
+            schedules. One storefront may discount a title for a weekend
+            publisher spotlight while another keeps it at full retail price.
+            Before purchasing, always confirm which DRM or launcher key (for
+            example, a Steam key, Epic key, or DRM-free GOG installer) the
+            storefront provides on its checkout page.
+          </p>
+
+          <h2>How to Filter and Compare Offers Effectively</h2>
+          <p>
+            Start by searching for a specific game title in the search bar
+            above or browsing the active deals grid. If you are shopping on a
+            budget, combine the maximum USD price filter with a minimum discount
+            threshold and sort by <strong>Deal Rating</strong> or{" "}
+            <strong>Lowest Price (USD)</strong>. When viewing a game&rsquo;s
+            comparison table, check the highlighted cheapest store alongside the
+            original retail price and historical low date—waiting for a seasonal
+            sale can often save more when a title is currently well above its
+            recorded low.
+          </p>
+
+          <h2>Currency, Pricing Updates &amp; Redirect Disclosure</h2>
+          <p>
+            All prices displayed in this tool are in <strong>US Dollars (USD)</strong>{" "}
+            exactly as reported by CheapShark. TryAndRate does not convert
+            currencies or estimate regional pricing. Storefront inventory,
+            regional availability, and sale end times change frequently, so
+            always verify the final total at checkout. Outbound store links use{" "}
+            <code>cheapshark.com/redirect</code> and may earn a commission for
+            CheapShark or its partners at no additional cost to you.
+          </p>
+
+          <RelatedGuides
+            heading="Related PC Game Buying Guides"
+            slugs={GAME_PLANNED_GUIDE_SLUGS}
+          />
 
           <h2>Frequently Asked Questions</h2>
           {FAQS.map((faq) => (

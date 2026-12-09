@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteConfigData } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
   const override = config.staticPages["about"];
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
     title: override?.seoTitle || "About TryAndRate",
     description:
       override?.metaDescription ||
-      "TryAndRate is an independent blog where we try new products, websites, games, books, and tools and share honest, practical reviews and comparisons.",
+      "TryAndRate is an independent blog sharing hands-on reviews of products, websites, games, and books, plus free food and game lookup tools.",
     alternates: { canonical: `${siteUrl}/about` },
   };
 }

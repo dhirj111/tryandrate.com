@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteConfigData } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
   const override = config.staticPages["disclaimer"];
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
-    title: override?.seoTitle || "Disclaimer",
+    title: override?.seoTitle || "Disclaimer & Disclosures",
     description:
       override?.metaDescription ||
-      "Important disclosures on food label data, non-medical advice, PC game pricing, and CheapShark redirect links.",
+      "Important disclosures on community-contributed food label data, non-medical advice, USD PC game pricing, and CheapShark redirect links.",
     alternates: { canonical: `${siteUrl}/disclaimer` },
   };
 }

@@ -27,21 +27,24 @@ export function ConsentAndAnalytics({
   const isConfigured = Boolean(gaEnabled && measurementId);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (saved === "granted" || saved === "denied") {
-        setConsent(saved);
-        setBannerOpen(false);
-      } else {
+    const timer = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
+        if (saved === "granted" || saved === "denied") {
+          setConsent(saved);
+          setBannerOpen(false);
+        } else {
+          setBannerOpen(true);
+        }
+      } catch {
         setBannerOpen(true);
       }
-    } catch {
-      setBannerOpen(true);
-    }
+    }, 0);
 
     const handleOpenSettings = () => setBannerOpen(true);
     window.addEventListener("tryandrate:open-cookie-settings", handleOpenSettings);
     return () => {
+      clearTimeout(timer);
       window.removeEventListener(
         "tryandrate:open-cookie-settings",
         handleOpenSettings

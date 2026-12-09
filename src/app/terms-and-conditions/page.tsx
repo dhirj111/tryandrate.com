@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteConfigData } from "@/lib/articles";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfigData();
   const override = config.staticPages["terms-and-conditions"];
-  const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = getSiteUrl();
   return {
     title: override?.seoTitle || "Terms & Conditions",
     description:
       override?.metaDescription ||
-      "Terms governing the use of TryAndRate consumer lookup tools and editorial content.",
+      "Terms and conditions governing your use of TryAndRate articles, Food Ingredients Checker, PC Game Finder, and third-party data.",
     alternates: { canonical: `${siteUrl}/terms-and-conditions` },
   };
 }
