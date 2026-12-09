@@ -1,8 +1,11 @@
 # TryAndRate.com
 
 **Tagline:** *Try It. Compare It. Understand It.*  
-**Positioning:** Independent consumer-information publication pairing two practical lookup tools (Food Ingredients Checker and PC Game Finder) with human-written editorial guides.
-
+**Positioning:** TryAndRate is an independent review and consumer-information blog. We
+        publish first-hand articles, hands-on impressions, and practical guides
+        from trying out new products, websites, apps, video games, and
+        books ,helping readers decide what is worth their time and
+        money before they buy or sign up
 ---
 
 ## 1. Feature List
