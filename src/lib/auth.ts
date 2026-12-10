@@ -9,7 +9,17 @@ export const CSRF_COOKIE_NAME = "tr_csrf_token";
 const SESSION_TTL_SECONDS = 60 * 60 * 4;
 
 function getSecretKey(): Uint8Array {
-  return new TextEncoder().encode(getEnv().SESSION_SECRET);
+  const env = getEnv();
+  if (
+    env.NODE_ENV === "production" &&
+    env.SESSION_SECRET ===
+      "dev-insecure-session-secret-change-in-production-32chars"
+  ) {
+    throw new Error(
+      "SESSION_SECRET must be explicitly set to a strong random value in production."
+    );
+  }
+  return new TextEncoder().encode(env.SESSION_SECRET);
 }
 
 export interface AdminSessionPayload {

@@ -96,20 +96,6 @@ export function getEnv(): ServerEnv {
   // Validate canonical site URL (fails production build if missing, localhost, or non-HTTPS)
   env.NEXT_PUBLIC_SITE_URL = getSiteUrl();
 
-  if (
-    env.NODE_ENV === "production" &&
-    process.env.NEXT_PHASE !== "phase-production-build"
-  ) {
-    if (
-      env.SESSION_SECRET ===
-      "dev-insecure-session-secret-change-in-production-32chars"
-    ) {
-      throw new Error(
-        "SESSION_SECRET must be explicitly set to a strong random value in production."
-      );
-    }
-  }
-
   cachedEnv = env;
   return env;
 }
