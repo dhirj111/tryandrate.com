@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MainSiteChrome } from "@/components/MainSiteChrome";
 import { ConsentAndAnalytics } from "@/components/ConsentAndAnalytics";
 import { getEnv } from "@/lib/env";
 import { getSiteUrl } from "@/lib/site-url";
@@ -71,11 +72,15 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Suspense fallback={<header className="site-header" style={{ minHeight: "65px" }} />}>
-          <SiteHeader />
-        </Suspense>
+        <MainSiteChrome>
+          <Suspense fallback={<header className="site-header" style={{ minHeight: "65px" }} />}>
+            <SiteHeader />
+          </Suspense>
+        </MainSiteChrome>
         <main id="main-content">{children}</main>
-        <SiteFooter year={new Date().getFullYear()} />
+        <MainSiteChrome>
+          <SiteFooter year={new Date().getFullYear()} />
+        </MainSiteChrome>
         <Suspense fallback={null}>
           <ConsentAndAnalytics
             gaEnabled={env.NEXT_PUBLIC_GA_ENABLED}

@@ -25,14 +25,29 @@ async function hasValidAdminCookie(request: NextRequest): Promise<boolean> {
 
 /**
  * Next.js 16 Edge network proxy (replaces legacy middleware.ts).
- * Gives a fast first-pass auth check for /admin and /api/admin routes and adds
- * X-Robots-Tag: noindex so search engines never index the CMS.
- *
- * Important: Every admin route handler still calls requireAdminSession() on the
- * server—never rely on this proxy layer alone for authorization.
+ * 1. Routes requests for `touchpadpilot.tryandrate.com` (and `touchpadpilot.localhost`)
+ *    to `/touchpad-pilot/*` as a standalone product microsite.
+ * 2. Provides a fast first-pass auth check for /admin and /api/admin routes and adds
+ *    X-Robots-Tag: noindex so search engines never index the CMS.
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const hostHeader =
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    "";
+  const hostname = hostHeader.split(":")[0].toLowerCase();
+
+  // Subdomain routing for touchpadpilot.tryandrate.com
+  if (hostname.startsWith("touchpadpilot.")) {
+    if (!pathname.startsWith("/touchpad-pilot") && !pathname.startsWith("/api")) {
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.pathname =
+        pathname === "/" ? "/touchpad-pilot" : `/touchpad-pilot${pathname}`;
+      return NextResponse.rewrite(targetUrl);
+    }
+    return NextResponse.next();
+  }
 
   // Let anyone reach the login page and login/logout endpoints.
   if (
@@ -69,5 +84,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|media|downloads).*)",
+  ],
 };
