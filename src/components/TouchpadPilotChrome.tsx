@@ -16,7 +16,7 @@ export function TouchpadPilotTopBar() {
         </Link>
 
         <nav className={styles.topNav} aria-label="Touchpad Pilot navigation">
-          <a href="/touchpadpilot#simulator">Live Demo</a>
+          <a href="/touchpadpilot#simulator">Preview</a>
           <a href="/touchpadpilot#features">Features</a>
           <a href="/touchpadpilot#downloads">Download</a>
           <a href="/touchpadpilot#buy">Pricing</a>

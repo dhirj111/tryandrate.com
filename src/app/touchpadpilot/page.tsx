@@ -246,16 +246,16 @@ export default function TouchpadPilotPage() {
           </div>
         </section>
 
-        {/* Interactive Simulator Showcase */}
+        {/* Animated Visual Preview */}
         <section id="simulator" className={styles.section} style={{ paddingTop: "1rem" }}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              Try the Interactive Touchpad Deck Right Here
+              See How Touchpad Pilot Works at a Glance
             </h2>
             <p className={styles.sectionLead}>
-              Drag the left brightness rail, right volume rail, or bottom media
-              scrubber, tap any shortcut button, and switch between Always-Active
-              and Keyboard-Triggered control modes.
+              Slide the left edge for brightness, the right edge for volume, the
+              bottom strip to scrub video, or tap any corner—while the center
+              keeps normal pointer control completely untouched.
             </p>
           </div>
           <TouchpadSimulator />
