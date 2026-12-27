@@ -315,10 +315,11 @@ export default function TouchpadPilotPage() {
               </p>
               <a
                 href={TOUCHPAD_PILOT_CONFIG.installerUrl}
+                download
                 className={`${styles.btnPrimary} ${styles.btnLarge}`}
               >
                 <Download size={18} aria-hidden="true" />
-                <span>Download TouchpadPilot-Setup-0.1.0.exe</span>
+                <span>Download TouchpadPilot-Setup-0.1.0.exe ({TOUCHPAD_PILOT_CONFIG.installerSize})</span>
               </a>
               <details className={styles.checksumDetails}>
                 <summary>Verify SHA-256 Checksum &amp; Release Info</summary>
@@ -336,29 +337,31 @@ export default function TouchpadPilotPage() {
             </div>
 
             <div className={styles.downloadCardSecondary}>
-              <span className={styles.downloadAltTag}>Direct Executable</span>
-              <h3>Standalone Executable (TouchpadPilot.exe)</h3>
+              <span className={styles.downloadAltTag}>Fast Bootstrapper</span>
+              <h3>Touchpad Pilot Web Installer</h3>
               <p className={styles.downloadDesc}>
-                Single direct executable option ({TOUCHPAD_PILOT_CONFIG.standaloneSize})
-                if you prefer running without running an installer wizard.
+                Tiny online bootstrapper ({TOUCHPAD_PILOT_CONFIG.webInstallerSize})
+                that automatically pulls the latest verified v{TOUCHPAD_PILOT_CONFIG.version}{" "}
+                package and launches setup cleanly.
               </p>
               <a
-                href={TOUCHPAD_PILOT_CONFIG.standaloneUrl}
+                href={TOUCHPAD_PILOT_CONFIG.webInstallerUrl}
+                download
                 className={`${styles.btnSecondary} ${styles.btnLarge}`}
               >
                 <Download size={18} aria-hidden="true" />
-                <span>Download TouchpadPilot.exe ({TOUCHPAD_PILOT_CONFIG.standaloneSize})</span>
+                <span>Download TouchpadPilot-WebInstaller.exe ({TOUCHPAD_PILOT_CONFIG.webInstallerSize})</span>
               </a>
               <details className={styles.checksumDetails}>
                 <summary>Verify SHA-256 Checksum &amp; Manifest</summary>
                 <div className={styles.checksumBox}>
                   <div>
                     <strong>Version:</strong> {TOUCHPAD_PILOT_CONFIG.version} &middot;{" "}
-                    <strong>Size:</strong> {TOUCHPAD_PILOT_CONFIG.standaloneSize}
+                    <strong>Size:</strong> {TOUCHPAD_PILOT_CONFIG.webInstallerSize}
                   </div>
                   <div className={styles.checksumCodeWrap}>
                     <strong>SHA-256:</strong>{" "}
-                    <code>{TOUCHPAD_PILOT_CONFIG.standaloneSha256}</code>
+                    <code>{TOUCHPAD_PILOT_CONFIG.webInstallerSha256}</code>
                   </div>
                   <div style={{ marginTop: "0.4rem" }}>
                     <a href="/touchpadpilot/version.json" style={{ color: "#4F8CFF" }}>
