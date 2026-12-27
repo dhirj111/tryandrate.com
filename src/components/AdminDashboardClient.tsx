@@ -6,7 +6,15 @@ import Link from "next/link";
 import { adminFetch } from "@/lib/admin-client";
 import { TipTapEditor } from "@/components/TipTapEditor";
 
-type TabId = "overview" | "articles" | "editor" | "media" | "homepage" | "contacts" | "author";
+type TabId =
+  | "overview"
+  | "articles"
+  | "editor"
+  | "media"
+  | "homepage"
+  | "contacts"
+  | "author"
+  | "touchpadpilot";
 
 interface OverviewData {
   counts: {
@@ -15,6 +23,7 @@ interface OverviewData {
     draft: number;
     scheduled: number;
     unreadContacts: number;
+    touchpadPilotInstalls: number;
   };
   recentEdits: {
     id: string;
@@ -29,6 +38,40 @@ interface OverviewData {
     fileCount: number;
   };
   launchConfig: Record<string, boolean | string>;
+}
+
+interface TouchpadPilotStatsData {
+  summary: {
+    totalInstalls: number;
+    activeLast24h: number;
+    activeLast7d: number;
+    activeLast30d: number;
+    newLast7d: number;
+  };
+  breakdowns: {
+    os: { label: string; count: number }[];
+    appVersion: { label: string; count: number }[];
+    inputMode: { label: string; count: number }[];
+    licenseState: { label: string; count: number }[];
+  };
+  recentInstalls: {
+    installId: string;
+    appVersion: string;
+    os: string;
+    inputMode: string;
+    licenseState: string;
+    firstSeenAt: string;
+    lastSeenAt: string;
+  }[];
+}
+
+function formatWindowsBuildLabel(os: string): string {
+  const match = os.match(/10\.0\.(\d+)/);
+  if (!match) return os;
+  const build = Number(match[1]);
+  if (build >= 22000) return `Windows 11 (${os})`;
+  if (build >= 10240) return `Windows 10 (${os})`;
+  return os;
 }
 
 interface ArticleListItem {
@@ -139,9 +182,23 @@ export function AdminDashboardClient({ adminEmail }: { adminEmail: string }) {
   const [authorBio, setAuthorBio] = useState("");
   const [authorPhotoId, setAuthorPhotoId] = useState("");
 
+  // Touchpad Pilot telemetry state
+  const [tpStats, setTpStats] = useState<TouchpadPilotStatsData | null>(null);
+  const [tpLoading, setTpLoading] = useState(false);
+
   const loadOverview = useCallback(async () => {
     const res = await adminFetch("/api/admin/overview");
     if (res.ok) setOverview((await res.json()) as OverviewData);
+  }, []);
+
+  const loadTouchpadPilot = useCallback(async () => {
+    setTpLoading(true);
+    try {
+      const res = await adminFetch("/api/admin/touchpadpilot");
+      if (res.ok) setTpStats((await res.json()) as TouchpadPilotStatsData);
+    } finally {
+      setTpLoading(false);
+    }
   }, []);
 
   const loadArticles = useCallback(async () => {
@@ -225,9 +282,10 @@ export function AdminDashboardClient({ adminEmail }: { adminEmail: string }) {
       if (tab === "homepage") void loadSiteConfig();
       if (tab === "contacts") void loadContacts();
       if (tab === "author") void loadAuthor();
+      if (tab === "touchpadpilot") void loadTouchpadPilot();
     }, 0);
     return () => clearTimeout(t);
-  }, [tab, loadArticles, loadMedia, loadSiteConfig, loadContacts, loadAuthor]);
+  }, [tab, loadArticles, loadMedia, loadSiteConfig, loadContacts, loadAuthor, loadTouchpadPilot]);
 
   const startNewArticle = () => {
     setEditingId(null);
@@ -505,6 +563,7 @@ export function AdminDashboardClient({ adminEmail }: { adminEmail: string }) {
             ["homepage", "Homepage & Pages"],
             ["contacts", "Contact Inbox"],
             ["author", "Author Profile"],
+            ["touchpadpilot", "Touchpad Pilot"],
           ] as [TabId, string][]
         ).map(([id, label]) => (
           <button
@@ -563,6 +622,20 @@ export function AdminDashboardClient({ adminEmail }: { adminEmail: string }) {
                 onClick={() => setTab("contacts")}
               >
                 Open inbox &rarr;
+              </button>
+            </div>
+            <div className="card">
+              <div className="muted small">Touchpad Pilot Installs</div>
+              <div style={{ fontSize: "1.75rem", fontWeight: 800 }}>
+                {overview.counts.touchpadPilotInstalls ?? 0}
+              </div>
+              <button
+                type="button"
+                className="footer-link-btn small"
+                style={{ color: "var(--color-accent)" }}
+                onClick={() => setTab("touchpadpilot")}
+              >
+                View OS &amp; version stats &rarr;
               </button>
             </div>
           </div>
@@ -1253,6 +1326,161 @@ export function AdminDashboardClient({ adminEmail }: { adminEmail: string }) {
               Save Author Profile
             </button>
           </div>
+        </div>
+      )}
+
+      {/* J. TOUCHPAD PILOT TELEMETRY */}
+      {tab === "touchpadpilot" && (
+        <div style={{ display: "grid", gap: "1.5rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+            <div>
+              <h2 style={{ margin: 0 }}>Touchpad Pilot Telemetry &amp; Installs</h2>
+              <p className="muted small" style={{ margin: "0.25rem 0 0" }}>
+                Unique installs reported from Windows PCs running Touchpad Pilot (anonymous startup telemetry).
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              disabled={tpLoading}
+              onClick={() => void loadTouchpadPilot()}
+            >
+              {tpLoading ? "Refreshing..." : "Refresh Stats"}
+            </button>
+          </div>
+
+          {!tpStats ? (
+            <div className="card">
+              <p className="muted">{tpLoading ? "Loading Touchpad Pilot install stats..." : "No telemetry loaded yet."}</p>
+            </div>
+          ) : (
+            <>
+              <div className="grid-3">
+                <div className="card">
+                  <div className="muted small">Total Unique Installs</div>
+                  <div style={{ fontSize: "1.85rem", fontWeight: 800 }}>
+                    {tpStats.summary.totalInstalls}
+                  </div>
+                  <div className="small muted">
+                    +{tpStats.summary.newLast7d} new in last 7 days
+                  </div>
+                </div>
+                <div className="card">
+                  <div className="muted small">Active (24h / 7d)</div>
+                  <div style={{ fontSize: "1.85rem", fontWeight: 800 }}>
+                    {tpStats.summary.activeLast24h} / {tpStats.summary.activeLast7d}
+                  </div>
+                  <div className="small muted">
+                    {tpStats.summary.activeLast30d} active in last 30 days
+                  </div>
+                </div>
+                <div className="card">
+                  <div className="muted small">Touchpad Engine Split</div>
+                  <div style={{ fontSize: "1.1rem", fontWeight: 700, marginTop: "0.35rem" }}>
+                    {tpStats.breakdowns.inputMode.length === 0
+                      ? "No installs yet"
+                      : tpStats.breakdowns.inputMode
+                          .map((b) => `${b.label}: ${b.count}`)
+                          .join(" · ")}
+                  </div>
+                  <div className="small muted" style={{ marginTop: "0.35rem" }}>
+                    Precision vs. Universal fallback
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid-3">
+                <div className="card">
+                  <h3>Windows / OS Versions</h3>
+                  {tpStats.breakdowns.os.length === 0 ? (
+                    <p className="muted small">No data yet.</p>
+                  ) : (
+                    <ul style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: "0.35rem" }}>
+                      {tpStats.breakdowns.os.map((b) => (
+                        <li key={b.label} className="small">
+                          <strong>{formatWindowsBuildLabel(b.label)}</strong>: {b.count}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="card">
+                  <h3>App Versions</h3>
+                  {tpStats.breakdowns.appVersion.length === 0 ? (
+                    <p className="muted small">No data yet.</p>
+                  ) : (
+                    <ul style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: "0.35rem" }}>
+                      {tpStats.breakdowns.appVersion.map((b) => (
+                        <li key={b.label} className="small">
+                          <code>v{b.label}</code>: <strong>{b.count}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="card">
+                  <h3>License States</h3>
+                  {tpStats.breakdowns.licenseState.length === 0 ? (
+                    <p className="muted small">No data yet.</p>
+                  ) : (
+                    <ul style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: "0.35rem" }}>
+                      {tpStats.breakdowns.licenseState.map((b) => (
+                        <li key={b.label} className="small">
+                          <strong>{b.label}</strong>: {b.count}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              <div className="card">
+                <h3>Recent Systems ({tpStats.recentInstalls.length})</h3>
+                {tpStats.recentInstalls.length === 0 ? (
+                  <p className="muted small">
+                    No Touchpad Pilot installs recorded yet. Once users install and launch the app with telemetry enabled, they will appear here.
+                  </p>
+                ) : (
+                  <div style={{ overflowX: "auto" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88rem" }}>
+                      <thead>
+                        <tr style={{ textAlign: "left", borderBottom: "1px solid var(--color-border)" }}>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>Install ID</th>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>System / Windows</th>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>Version</th>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>Touchpad Mode</th>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>License</th>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>First Seen</th>
+                          <th style={{ padding: "0.55rem 0.5rem" }}>Last Seen</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tpStats.recentInstalls.map((row) => (
+                          <tr key={row.installId} style={{ borderBottom: "1px solid var(--color-border)" }}>
+                            <td style={{ padding: "0.55rem 0.5rem" }} title={row.installId}>
+                              <code>{row.installId.slice(0, 10)}&hellip;</code>
+                            </td>
+                            <td style={{ padding: "0.55rem 0.5rem" }}>{formatWindowsBuildLabel(row.os)}</td>
+                            <td style={{ padding: "0.55rem 0.5rem" }}><code>{row.appVersion}</code></td>
+                            <td style={{ padding: "0.55rem 0.5rem" }}>{row.inputMode}</td>
+                            <td style={{ padding: "0.55rem 0.5rem" }}>{row.licenseState}</td>
+                            <td style={{ padding: "0.55rem 0.5rem" }} className="muted">
+                              {new Date(row.firstSeenAt).toLocaleString()}
+                            </td>
+                            <td style={{ padding: "0.55rem 0.5rem" }} className="muted">
+                              {new Date(row.lastSeenAt).toLocaleString()}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </div>
       )}
     </div>
