@@ -57,7 +57,8 @@ export function TouchpadPilotFooter() {
             Refund Policy (14-Day Money-Back Guarantee)
           </Link>
           <Link href="/touchpad-pilot/privacy-policy">Privacy Policy</Link>
-          <Link href="/touchpad-pilot/terms">Terms of Service</Link>
+          <Link href="/touchpad-pilot/terms">Terms &amp; Conditions</Link>
+          <Link href="/">TryAndRate</Link>
         </nav>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   Check,
   Download,
@@ -105,9 +106,9 @@ export default function TouchpadPilotPage() {
               <span>Download 14-Day Free Trial</span>
             </a>
             <a
-              href={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl}
-              target={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl.startsWith("http") ? "_blank" : undefined}
-              rel={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+              href={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl || "#pricing"}
+              target={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl ? "_blank" : undefined}
+              rel={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl ? "noopener noreferrer" : undefined}
               className={styles.btnSecondary}
             >
               <span>Buy Pro &mdash; $12/year</span>
@@ -362,14 +363,47 @@ export default function TouchpadPilotPage() {
                 <Download size={17} aria-hidden="true" />
                 <span>Start 14-Day Free Trial</span>
               </a>
-              <a
-                href={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl}
-                target={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl.startsWith("http") ? "_blank" : undefined}
-                rel={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={styles.btnSecondary}
+              {TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl ? (
+                <a
+                  href={TOUCHPAD_PILOT_CONFIG.dodoCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.btnSecondary}
+                >
+                  <span>Buy Pro Now ($12/yr)</span>
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}?subject=Touchpad%20Pilot%20Pro%20Licence`}
+                  className={styles.btnSecondary}
+                >
+                  <span>Buy Pro ($12/yr) &mdash; Request Checkout Link</span>
+                </a>
+              )}
+              <p
+                style={{
+                  margin: "0.25rem 0 0",
+                  fontSize: "0.8rem",
+                  color: "#9AA3B2",
+                  textAlign: "center",
+                  lineHeight: 1.5,
+                }}
               >
-                <span>Buy Pro Now ($12/yr)</span>
-              </a>
+                Checkout processed by Dodo Payments (Merchant of Record). By
+                purchasing, you agree to our{" "}
+                <Link href="/touchpad-pilot/terms" style={{ color: "#4F8CFF" }}>
+                  Terms &amp; Conditions
+                </Link>
+                ,{" "}
+                <Link href="/touchpad-pilot/refund-policy" style={{ color: "#4F8CFF" }}>
+                  Refund Policy
+                </Link>
+                , and{" "}
+                <Link href="/touchpad-pilot/privacy-policy" style={{ color: "#4F8CFF" }}>
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </div>

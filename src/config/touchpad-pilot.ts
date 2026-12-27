@@ -4,7 +4,7 @@
  */
 export const TOUCHPAD_PILOT_CONFIG = {
   productName: "Touchpad Pilot",
-  supportEmail: "support@tryandrate.com",
+  supportEmail: "help@tryandrate.com",
   priceDisplay: "$12",
   billingPeriod: "year",
   installerUrl:
@@ -13,5 +13,5 @@ export const TOUCHPAD_PILOT_CONFIG = {
   dodoCheckoutUrl:
     process.env.NEXT_PUBLIC_DODO_CHECKOUT_URL?.trim() ||
     process.env.DODO_CHECKOUT_URL?.trim() ||
-    "#buy-pro-checkout-url-not-configured",
+    "",
 };

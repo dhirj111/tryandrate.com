@@ -5,13 +5,18 @@ import {
   TouchpadPilotFooter,
   TouchpadPilotTopBar,
 } from "@/components/TouchpadPilotChrome";
+import { getSiteUrl } from "@/lib/site-url";
 import styles from "../touchpad-pilot.module.css";
 
-export const metadata: Metadata = {
-  title: "Refund Policy (14-Day Money-Back Guarantee)",
-  description:
-    "Touchpad Pilot offers a 14-day free trial before purchase and a 14-day money-back guarantee on all Pro licence purchases.",
-};
+export function generateMetadata(): Metadata {
+  const siteUrl = getSiteUrl();
+  return {
+    title: "Refund Policy (14-Day Money-Back Guarantee)",
+    description:
+      "Touchpad Pilot offers a 14-day free trial before purchase and a 14-day money-back guarantee on all Pro licence purchases via Dodo Payments.",
+    alternates: { canonical: `${siteUrl}/touchpad-pilot/refund-policy` },
+  };
+}
 
 export default function TouchpadPilotRefundPolicyPage() {
   return (
@@ -31,25 +36,46 @@ export default function TouchpadPilotRefundPolicyPage() {
             <p className={styles.panelText} style={{ marginBottom: "1rem" }}>
               Touchpad Pilot includes a full 14-day free trial with no credit card
               required so you can test every feature on your Windows 10 or 11
-              laptop before buying.
+              laptop before purchasing a licence.
             </p>
-            <h2 className={styles.panelTitle}>14-Day Money-Back Guarantee</h2>
+
+            <h2 className={styles.panelTitle}>1. 14-Day Money-Back Guarantee</h2>
             <p className={styles.panelText} style={{ marginBottom: "1rem" }}>
-              If you purchase Touchpad Pilot Pro ($12/year) via Dodo Payments and
-              are not satisfied for any reason within 14 calendar days of your
-              purchase date, you are eligible for a full refund.
+              All purchases of Touchpad Pilot Pro ($12/year USD) are processed by{" "}
+              <strong>Dodo Payments</strong> acting as our Merchant of Record. If
+              you are not satisfied with Touchpad Pilot for any reason within{" "}
+              <strong>14 calendar days</strong> of your initial purchase or
+              renewal date, you are eligible for a full refund.
             </p>
-            <h2 className={styles.panelTitle}>How to Request a Refund</h2>
-            <p className={styles.panelText}>
-              Email{" "}
+
+            <h2 className={styles.panelTitle}>2. How to Request a Refund</h2>
+            <p className={styles.panelText} style={{ marginBottom: "1rem" }}>
+              Send an email to{" "}
               <a
                 href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}`}
                 style={{ color: "#4F8CFF" }}
               >
                 {TOUCHPAD_PILOT_CONFIG.supportEmail}
               </a>{" "}
-              with your order receipt or purchase email address within 14 days of
-              purchase. Refunds are processed back to your original payment method.
+              within 14 days of purchase with your Dodo Payments order ID or the
+              email address used at checkout. Approved refunds are returned to
+              your original payment method within 5&ndash;10 business days
+              depending on your bank or card issuer.
+            </p>
+
+            <h2 className={styles.panelTitle}>3. Cancelling Your Annual Subscription</h2>
+            <p className={styles.panelText}>
+              You may cancel your Touchpad Pilot Pro annual subscription at any
+              time before the next billing date using the subscription management
+              link in your Dodo Payments receipt email or by emailing{" "}
+              <a
+                href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}`}
+                style={{ color: "#4F8CFF" }}
+              >
+                {TOUCHPAD_PILOT_CONFIG.supportEmail}
+              </a>
+              . Your existing <code>TP1...</code> licence remains active through
+              the end of the paid annual period.
             </p>
           </article>
         </div>
