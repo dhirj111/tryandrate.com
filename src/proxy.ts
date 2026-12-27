@@ -38,15 +38,37 @@ export async function proxy(request: NextRequest) {
     "";
   const hostname = hostHeader.split(":")[0].toLowerCase();
 
-  // Subdomain routing for touchpadpilot.tryandrate.com
+  // Subdomain routing for touchpadpilot.tryandrate.com -> /touchpadpilot
   if (hostname.startsWith("touchpadpilot.")) {
-    if (!pathname.startsWith("/touchpad-pilot") && !pathname.startsWith("/api")) {
+    if (!pathname.startsWith("/touchpadpilot") && !pathname.startsWith("/api")) {
       const targetUrl = request.nextUrl.clone();
       targetUrl.pathname =
-        pathname === "/" ? "/touchpad-pilot" : `/touchpad-pilot${pathname}`;
+        pathname === "/" ? "/touchpadpilot" : `/touchpadpilot${pathname}`;
       return NextResponse.rewrite(targetUrl);
     }
     return NextResponse.next();
+  }
+
+  // Keep /touchpadpilot/ resolving cleanly with HTTP 200 (handled natively via skipTrailingSlashRedirect)
+  if (pathname === "/touchpadpilot/") {
+    return NextResponse.next();
+  }
+
+  // Normalize trailing slashes for other routes since skipTrailingSlashRedirect is enabled
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.pathname = pathname.slice(0, -1);
+    return NextResponse.redirect(targetUrl, 308);
+  }
+
+  // Redirect legacy /touchpad-pilot paths cleanly to /touchpadpilot
+  if (pathname === "/touchpad-pilot" || pathname.startsWith("/touchpad-pilot/")) {
+    const targetUrl = request.nextUrl.clone();
+    const mapped = pathname
+      .replace(/^\/touchpad-pilot/, "/touchpadpilot")
+      .replace(/\/privacy-policy$/, "/privacy");
+    targetUrl.pathname = mapped;
+    return NextResponse.redirect(targetUrl, 308);
   }
 
   // Let anyone reach the login page and login/logout endpoints.

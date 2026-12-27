@@ -8,7 +8,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 const NAV_ITEMS = [
   { href: "/food-ingredients-checker", label: "Food Checker" },
   { href: "/pc-game-finder", label: "Game Finder" },
-  { href: "/touchpad-pilot", label: "Products" },
+  { href: "/touchpadpilot", label: "Products" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

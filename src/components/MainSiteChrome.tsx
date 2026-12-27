@@ -10,7 +10,10 @@ import { usePathname } from "next/navigation";
  */
 export function MainSiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (pathname?.startsWith("/touchpad-pilot")) {
+  if (
+    pathname?.startsWith("/touchpadpilot") ||
+    pathname?.startsWith("/touchpad-pilot")
+  ) {
     return null;
   }
   return <>{children}</>;

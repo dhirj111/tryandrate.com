@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { TOUCHPAD_PILOT_CONFIG } from "@/config/touchpad-pilot";
-import styles from "@/app/touchpad-pilot/touchpad-pilot.module.css";
+import styles from "@/app/touchpadpilot/touchpadpilot.module.css";
 
 export function TouchpadPilotTopBar() {
   return (
     <header className={styles.topBar}>
       <div className={`${styles.tpContainer} ${styles.topBarInner}`}>
-        <Link href="/touchpad-pilot" className={styles.brand}>
+        <Link href="/touchpadpilot" className={styles.brand}>
           <span className={styles.brandBadge} aria-hidden="true">
             TP
           </span>
@@ -16,15 +16,16 @@ export function TouchpadPilotTopBar() {
         </Link>
 
         <nav className={styles.topNav} aria-label="Touchpad Pilot navigation">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
+          <a href="/touchpadpilot#simulator">Live Demo</a>
+          <a href="/touchpadpilot#features">Features</a>
+          <a href="/touchpadpilot#downloads">Download</a>
+          <a href="/touchpadpilot#buy">Pricing</a>
+          <a href="/touchpadpilot#faq">FAQ</a>
         </nav>
 
         <a href={TOUCHPAD_PILOT_CONFIG.installerUrl} className={styles.btnPrimary}>
           <Download size={16} aria-hidden="true" />
-          <span>Download Free Trial</span>
+          <span>Download v{TOUCHPAD_PILOT_CONFIG.version}</span>
         </a>
       </div>
     </header>
@@ -38,8 +39,11 @@ export function TouchpadPilotFooter() {
     <footer className={styles.tpFooter}>
       <div className={`${styles.tpContainer} ${styles.tpFooterInner}`}>
         <div>
-          <strong style={{ color: "#F2F4F8" }}>Touchpad Pilot</strong> &middot;{" "}
-          <span>Windows 10 &amp; 11 Precision Touchpad Utility</span>
+          <strong style={{ color: "#F2F4F8" }}>Touchpad Pilot</strong> by{" "}
+          <Link href="/" style={{ color: "#F2F4F8", textDecoration: "underline" }}>
+            TryAndRate
+          </Link>{" "}
+          &middot; <span>Windows 10 &amp; 11 Precision Touchpad Utility</span>
           <div style={{ marginTop: "0.25rem", fontSize: "0.84rem" }}>
             Support:{" "}
             <a
@@ -48,17 +52,15 @@ export function TouchpadPilotFooter() {
             >
               {TOUCHPAD_PILOT_CONFIG.supportEmail}
             </a>{" "}
-            &middot; &copy; {year} Touchpad Pilot
+            &middot; &copy; {year} TryAndRate
           </div>
         </div>
 
         <nav className={styles.tpFooterLinks} aria-label="Touchpad Pilot legal links">
-          <Link href="/touchpad-pilot/refund-policy">
-            Refund Policy (14-Day Money-Back Guarantee)
-          </Link>
-          <Link href="/touchpad-pilot/privacy-policy">Privacy Policy</Link>
-          <Link href="/touchpad-pilot/terms">Terms &amp; Conditions</Link>
-          <Link href="/">TryAndRate</Link>
+          <Link href="/touchpadpilot/terms">Terms of Service</Link>
+          <Link href="/touchpadpilot/privacy">Privacy Policy</Link>
+          <Link href="/touchpadpilot/refund-policy">Refund Policy</Link>
+          <Link href="/">TryAndRate Home</Link>
         </nav>
       </div>
     </footer>

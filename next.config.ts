@@ -29,6 +29,7 @@ const cspDirectives = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  skipTrailingSlashRedirect: true,
   async headers() {
     return [
       {

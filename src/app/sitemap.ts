@@ -17,10 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl, changeFrequency: "daily", priority: 1.0 },
     { url: `${siteUrl}/food-ingredients-checker`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/pc-game-finder`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${siteUrl}/touchpad-pilot`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${siteUrl}/touchpad-pilot/refund-policy`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${siteUrl}/touchpad-pilot/privacy-policy`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${siteUrl}/touchpad-pilot/terms`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${siteUrl}/touchpadpilot`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/touchpadpilot/terms`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${siteUrl}/touchpadpilot/privacy`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${siteUrl}/touchpadpilot/refund-policy`, changeFrequency: "monthly", priority: 0.4 },
     ...(TOP_DEALS_INDEXABLE
       ? [{ url: `${siteUrl}/pc-game-finder/top-deals`, changeFrequency: "hourly" as const, priority: 0.8 }]
       : []),
