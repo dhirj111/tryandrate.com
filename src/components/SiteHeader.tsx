@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/food-ingredients-checker", label: "Food Checker" },
@@ -15,7 +15,34 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const pathname = usePathname();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem("tr_theme");
+        if (saved === "light" || saved === "dark") {
+          setTheme(saved);
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {
+        // Ignore storage access errors
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("tr_theme", next);
+    } catch {
+      // Ignore storage access errors
+    }
+  };
 
   return (
     <header className="site-header">
@@ -45,16 +72,39 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="mobile-menu-toggle"
-          aria-expanded={open}
-          aria-controls="mobile-nav-drawer"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-          <span>{open ? "Close" : "Menu"}</span>
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ padding: "0.4rem 0.7rem", fontSize: "0.85rem" }}
+            aria-label={theme === "dark" ? "Switch to day mode" : "Switch to night mode"}
+            aria-pressed={theme === "dark"}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? (
+              <>
+                <Sun size={16} aria-hidden="true" />
+                <span>Day</span>
+              </>
+            ) : (
+              <>
+                <Moon size={16} aria-hidden="true" />
+                <span>Night</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            <span>{open ? "Close" : "Menu"}</span>
+          </button>
+        </div>
       </div>
 
       {open && (
