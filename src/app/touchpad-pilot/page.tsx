@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import {
   Check,
   Download,
@@ -16,7 +17,15 @@ import {
   TouchpadPilotTopBar,
 } from "@/components/TouchpadPilotChrome";
 import { JsonLd } from "@/components/JsonLd";
+import { getSiteUrl } from "@/lib/site-url";
 import styles from "./touchpad-pilot.module.css";
+
+export function generateMetadata(): Metadata {
+  const siteUrl = getSiteUrl();
+  return {
+    alternates: { canonical: `${siteUrl}/touchpad-pilot` },
+  };
+}
 
 const FAQS = [
   {
