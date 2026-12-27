@@ -43,7 +43,7 @@ const DEMO_STEPS: DemoStep[] = [
     activeZone: "volume",
     fingerX: 92,
     fingerY: 30,
-    brightness: 72,
+    brightness: 74,
     volume: 82,
     seekPercent: 34,
   },
@@ -54,7 +54,7 @@ const DEMO_STEPS: DemoStep[] = [
     activeZone: "seek",
     fingerX: 66,
     fingerY: 88,
-    brightness: 72,
+    brightness: 74,
     volume: 68,
     seekPercent: 68,
   },
@@ -65,7 +65,7 @@ const DEMO_STEPS: DemoStep[] = [
     activeZone: "corner",
     fingerX: 90,
     fingerY: 12,
-    brightness: 72,
+    brightness: 74,
     volume: 68,
     seekPercent: 68,
   },
@@ -75,10 +75,10 @@ export function TouchpadSimulator() {
   const [stepIdx, setStepIdx] = useState(0);
 
   useEffect(() => {
-    // Cycle cleanly through all 4 gesture demonstrations; CSS handles reduced-motion transitions.
+    // Advance cleanly across all 4 gesture demonstrations; CSS transitions handle reduced motion.
     const timer = setInterval(() => {
       setStepIdx((prev) => (prev + 1) % DEMO_STEPS.length);
-    }, 1800);
+    }, 1900);
 
     return () => clearInterval(timer);
   }, []);
@@ -86,16 +86,29 @@ export function TouchpadSimulator() {
   const step = DEMO_STEPS[stepIdx];
 
   return (
-    <div className={styles.simShell} aria-label="Animated preview showing Touchpad Pilot edge controls">
-      {/* Minimal Windows 11-style HUD Output Preview */}
+    <div
+      className={styles.simShell}
+      aria-label="Animated preview showing Touchpad Pilot edge controls"
+    >
+      {/* Compact Windows 11-style HUD Preview */}
       <div
         className={styles.desktopPreview}
         style={{
-          filter: `brightness(${0.72 + (step.brightness / 100) * 0.34})`,
+          filter: `brightness(${0.76 + (step.brightness / 100) * 0.3})`,
         }}
       >
-        {/* Active On-Screen Action Pill */}
-        <div className={styles.hudToast}>{step.hudText}</div>
+        <div className={styles.previewAppTitle}>
+          <img
+            src="/touchpadpilot/media/logo.png"
+            alt=""
+            width={16}
+            height={16}
+            style={{ borderRadius: "4px", flexShrink: 0 }}
+          />
+          <span>Touchpad Pilot HUD</span>
+        </div>
+
+        <div className={`${styles.hudToast} ${styles.tabular}`}>{step.hudText}</div>
 
         {/* Left Brightness HUD Bar */}
         <div
@@ -111,7 +124,9 @@ export function TouchpadSimulator() {
               style={{ height: `${step.brightness}%` }}
             />
           </div>
-          <span className={styles.hudPct}>{step.brightness}%</span>
+          <span className={`${styles.hudPct} ${styles.tabular}`}>
+            {step.brightness}%
+          </span>
         </div>
 
         {/* Right Volume HUD Bar */}
@@ -128,13 +143,15 @@ export function TouchpadSimulator() {
               style={{ height: `${step.volume}%` }}
             />
           </div>
-          <span className={styles.hudPct}>{step.volume}%</span>
+          <span className={`${styles.hudPct} ${styles.tabular}`}>
+            {step.volume}%
+          </span>
         </div>
 
         {/* Compact Media Preview Inside Screen */}
         <div className={styles.previewMediaBox}>
           <div className={styles.previewMediaMeta}>
-            <span>On-Screen HUD &amp; Media Timeline</span>
+            <span>Media Timeline &amp; Status</span>
             <span>{step.activeZone === "corner" ? "Mic: Muted" : "Cursor: Free"}</span>
           </div>
           <div className={styles.previewScrubTrack}>
@@ -146,7 +163,7 @@ export function TouchpadSimulator() {
         </div>
       </div>
 
-      {/* Virtual Touchpad Diagram with Animated Finger */}
+      {/* Virtual Touchpad Surface with Animated Finger */}
       <div className={styles.touchpadSurface} aria-hidden="true">
         <div
           className={styles.ambientFinger}
@@ -217,7 +234,7 @@ export function TouchpadSimulator() {
         </div>
       </div>
 
-      {/* Simple Animated Step Legend */}
+      {/* Step Legend */}
       <div className={styles.simLegend} aria-hidden="true">
         {DEMO_STEPS.map((item, idx) => (
           <span

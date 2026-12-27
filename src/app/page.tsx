@@ -147,15 +147,62 @@ export default async function HomePage({
 
       <div className="container">
         <section className="section" style={{ paddingBottom: "1rem" }}>
-          <div style={{ maxWidth: "720px" }}>
+          <div style={{ maxWidth: "65ch" }}>
             <h1 style={{ marginBottom: "0.75rem" }}>{config.heroTitle}</h1>
-            <p className="muted" style={{ fontSize: "1.125rem", marginBottom: 0 }}>
+            <p className="muted" style={{ fontSize: "1.1rem", marginBottom: 0 }}>
               {config.heroSubtitle}
             </p>
           </div>
         </section>
 
         <HomeQuickTools />
+
+        <section className="section-tight" aria-label="Featured Software Product">
+          <div
+            className="card"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "1.25rem",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "1rem", minWidth: 0, flex: "1 1 300px" }}>
+              <img
+                src="/touchpadpilot/media/logo.png"
+                alt="Touchpad Pilot app logo"
+                width={52}
+                height={52}
+                style={{
+                  borderRadius: "12px",
+                  flexShrink: 0,
+                  border: "1px solid var(--color-border)",
+                }}
+              />
+              <div style={{ minWidth: 0 }}>
+                <div className="badge" style={{ marginBottom: "0.35rem" }}>
+                  Windows 10 &amp; 11 App · v0.1.0
+                </div>
+                <h2 style={{ margin: "0 0 0.25rem", fontSize: "1.25rem" }}>
+                  Touchpad Pilot
+                </h2>
+                <p className="muted small" style={{ margin: 0, maxWidth: "60ch" }}>
+                  Control screen brightness, speaker volume, media seek, mic mute,
+                  and per-app shortcuts right from your laptop touchpad. 14-day free
+                  trial.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/touchpadpilot"
+              className="btn btn-primary"
+              style={{ whiteSpace: "nowrap" }}
+            >
+              Explore Touchpad Pilot &rarr;
+            </Link>
+          </div>
+        </section>
 
         <section className="section-tight" aria-labelledby="latest-articles-heading">
           <div
