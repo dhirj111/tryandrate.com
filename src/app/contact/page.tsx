@@ -36,30 +36,50 @@ export default function ContactPage() {
           ],
         }}
       />
-      <div className="container section">
-        <div className="prose-container">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Contact</span>
-          </nav>
 
-          <div className="card">
-            <h1>Contact TryAndRate</h1>
-            <p className="muted">
+      <section className="page-header-band">
+        <div className="container">
+          <div className="prose-container">
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Contact</span>
+            </nav>
+
+            <span className="pill-mono" style={{ marginBottom: "0.75rem" }}>
+              Reader Support &amp; Editorial Inquiries
+            </span>
+            <h1 style={{ marginBottom: "0.5rem" }}>Contact TryAndRate</h1>
+            <p className="muted" style={{ fontSize: "1.05rem", marginBottom: 0 }}>
               Have a question about our tools, spotted an error in an editorial
               guide, or want to share feedback? Use the form below to reach us.
             </p>
-            {env.CONTACT_EMAIL && (
-              <p className="small muted">
-                Direct email:{" "}
-                <a href={`mailto:${env.CONTACT_EMAIL}`}>{env.CONTACT_EMAIL}</a>
-              </p>
-            )}
-            <ContactForm />
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="band-white">
+        <div className="container">
+          <div className="prose-container">
+            <div className="card card-accent-top" style={{ padding: "2rem" }}>
+              {env.CONTACT_EMAIL && (
+                <p
+                  className="small muted"
+                  style={{
+                    paddingBottom: "1rem",
+                    marginBottom: "1.25rem",
+                    borderBottom: "1px solid var(--color-border)",
+                  }}
+                >
+                  Direct email:{" "}
+                  <a href={`mailto:${env.CONTACT_EMAIL}`}>{env.CONTACT_EMAIL}</a>
+                </p>
+              )}
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

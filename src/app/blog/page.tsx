@@ -104,33 +104,42 @@ export default function BlogPage({
           ],
         }}
       />
-      <div className="container section">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Blog</span>
-        </nav>
+      <section className="page-header-band">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Blog</span>
+          </nav>
 
-        <header style={{ maxWidth: "740px", marginBottom: "1.75rem" }}>
-          <h1>TryAndRate Editorial Blog</h1>
-          <p className="muted" style={{ fontSize: "1.05rem" }}>
-            Honest, human-written articles from trying new products, websites,
-            games, books, and everyday tools.
-          </p>
-        </header>
+          <div style={{ maxWidth: "740px" }}>
+            <span className="pill-mono" style={{ marginBottom: "0.75rem" }}>
+              Human-Written Editorial Archive
+            </span>
+            <h1 style={{ marginBottom: "0.5rem" }}>TryAndRate Editorial Blog</h1>
+            <p className="muted" style={{ fontSize: "1.05rem", marginBottom: 0 }}>
+              Honest, human-written articles from trying new products, websites,
+              games, books, and everyday tools.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <Suspense
-          fallback={
-            <div className="card">
-              <p className="muted" style={{ margin: 0 }}>
-                Loading articles...
-              </p>
-            </div>
-          }
-        >
-          <BlogList searchParamsPromise={searchParams} />
-        </Suspense>
-      </div>
+      <section className="band-white">
+        <div className="container">
+          <Suspense
+            fallback={
+              <div className="card">
+                <p className="muted" style={{ margin: 0 }}>
+                  Loading articles...
+                </p>
+              </div>
+            }
+          >
+            <BlogList searchParamsPromise={searchParams} />
+          </Suspense>
+        </div>
+      </section>
     </>
   );
 }

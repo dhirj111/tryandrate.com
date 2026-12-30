@@ -113,24 +113,37 @@ export default async function CategoryPage({
           ],
         }}
       />
-      <div className="container section">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/blog">Blog</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{name}</span>
-        </nav>
+      <section className="page-header-band">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blog">Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{name}</span>
+          </nav>
 
-        <header style={{ maxWidth: "740px", marginBottom: "1.5rem" }}>
-          <h1>{name}</h1>
-          {cat?.description && <p className="muted">{cat.description}</p>}
-        </header>
+          <div style={{ maxWidth: "740px" }}>
+            <span className="pill-mono" style={{ marginBottom: "0.75rem" }}>
+              Category Archive
+            </span>
+            <h1 style={{ marginBottom: "0.5rem" }}>{name}</h1>
+            {cat?.description && (
+              <p className="muted" style={{ fontSize: "1.05rem", marginBottom: 0 }}>
+                {cat.description}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
 
-        <Suspense fallback={<div className="card">Loading category...</div>}>
-          <CategoryArticles slug={slug} searchParamsPromise={searchParams} />
-        </Suspense>
-      </div>
+      <section className="band-white">
+        <div className="container">
+          <Suspense fallback={<div className="card">Loading category...</div>}>
+            <CategoryArticles slug={slug} searchParamsPromise={searchParams} />
+          </Suspense>
+        </div>
+      </section>
     </>
   );
 }

@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -26,6 +26,8 @@ export function SiteHeader() {
         if (saved === "light" || saved === "dark") {
           setTheme(saved);
           document.documentElement.dataset.theme = saved;
+        } else {
+          document.documentElement.dataset.theme = "light";
         }
       } catch {
         // Ignore storage access errors
@@ -49,8 +51,12 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="wordmark" aria-label="TryAndRate Home">
-          <span>TryAnd</span>
-          <span className="wordmark-accent">Rate</span>
+          <span className="wordmark-mark" aria-hidden="true">
+            TR
+          </span>
+          <span>
+            TryAnd<span className="wordmark-accent">Rate</span>
+          </span>
         </Link>
 
         <nav aria-label="Primary navigation">
@@ -73,37 +79,45 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <div className="header-actions">
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ padding: "0.4rem 0.7rem", fontSize: "0.85rem" }}
+            style={{ padding: "0.42rem 0.68rem", fontSize: "0.84rem", minHeight: "38px" }}
             aria-label={theme === "dark" ? "Switch to day mode" : "Switch to night mode"}
             aria-pressed={theme === "dark"}
             onClick={toggleTheme}
           >
             {theme === "dark" ? (
               <>
-                <Sun size={16} aria-hidden="true" />
-                <span>Day</span>
+                <Sun size={15} aria-hidden="true" />
+                <span className="header-btn-label">Day</span>
               </>
             ) : (
               <>
-                <Moon size={16} aria-hidden="true" />
-                <span>Night</span>
+                <Moon size={15} aria-hidden="true" />
+                <span className="header-btn-label">Night</span>
               </>
             )}
           </button>
+
+          <Link
+            href="/food-ingredients-checker"
+            className="btn btn-primary header-tools-cta"
+          >
+            Tools
+          </Link>
 
           <button
             type="button"
             className="mobile-menu-toggle"
             aria-expanded={open}
             aria-controls="mobile-nav-drawer"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-            <span>{open ? "Close" : "Menu"}</span>
+            <span className="header-btn-label">{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>

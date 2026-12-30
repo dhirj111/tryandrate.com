@@ -42,22 +42,32 @@ export function HomeQuickTools() {
   };
 
   return (
-    <section aria-label="Consumer Tools" className="section-tight">
-      <div className="grid-2">
-        <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-            <ScanBarcode size={22} aria-hidden="true" color="var(--color-accent)" />
-            <h2 style={{ margin: 0, fontSize: "1.35rem" }}>Food Ingredients Checker</h2>
+    <div className="showcase-frame" role="region" aria-label="Quick Tool Launcher">
+      <div className="showcase-frame-bar">
+        <div className="showcase-frame-status">
+          <span className="showcase-live-dot" aria-hidden="true" />
+          <span>Interactive quick-launch tools — live lookups</span>
+        </div>
+        <span className="pill-mono" style={{ padding: "0.2rem 0.55rem", fontSize: "0.7rem" }}>
+          Open Food Facts &middot; CheapShark
+        </span>
+      </div>
+
+      <div style={{ display: "grid", gap: "1px", background: "var(--color-border)" }}>
+        {/* Tool 1: Food Ingredients Checker */}
+        <div style={{ background: "var(--color-surface)", padding: "1.35rem 1.4rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+              <ScanBarcode size={20} aria-hidden="true" color="var(--color-accent)" />
+              <h2 style={{ margin: 0, fontSize: "1.12rem" }}>Food Ingredients Checker</h2>
+            </div>
+            <span className="badge badge-accent">EAN / UPC &middot; Allergens</span>
           </div>
-          <p className="muted" style={{ margin: 0 }}>
-            Enter a packaged food barcode (EAN-8, EAN-13, UPC-A) or product name
-            to inspect ingredients, allergens, E-number additives, nutrition per
-            100 g, Nutri-Score, and NOVA group.
+          <p className="muted small" style={{ margin: 0 }}>
+            Inspect packaged food ingredients, allergens, E-numbers, nutrition
+            per 100 g, Nutri-Score, and NOVA processing group.
           </p>
-          <form
-            onSubmit={handleFoodSubmit}
-            style={{ display: "flex", gap: "0.5rem", marginTop: "auto" }}
-          >
+          <form onSubmit={handleFoodSubmit} style={{ display: "flex", gap: "0.5rem" }}>
             <label htmlFor="home-food-input" className="skip-link">
               Barcode or product name
             </label>
@@ -78,7 +88,7 @@ export function HomeQuickTools() {
               nextWordMap={FOOD_NEXT_WORDS}
             />
             <button type="submit" className="btn btn-primary" style={{ whiteSpace: "nowrap" }}>
-              Check <ArrowRight size={16} aria-hidden="true" />
+              Check <ArrowRight size={15} aria-hidden="true" />
             </button>
           </form>
           <div>
@@ -88,20 +98,20 @@ export function HomeQuickTools() {
           </div>
         </div>
 
-        <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-            <Gamepad2 size={22} aria-hidden="true" color="var(--color-accent)" />
-            <h2 style={{ margin: 0, fontSize: "1.35rem" }}>PC Game Finder</h2>
+        {/* Tool 2: PC Game Finder */}
+        <div style={{ background: "var(--color-surface)", padding: "1.35rem 1.4rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+              <Gamepad2 size={20} aria-hidden="true" color="var(--color-accent)" />
+              <h2 style={{ margin: 0, fontSize: "1.12rem" }}>PC Game Finder</h2>
+            </div>
+            <span className="badge badge-accent">Live USD &middot; Deal Rating</span>
           </div>
-          <p className="muted" style={{ margin: 0 }}>
-            Search PC games to compare live store prices in USD, check discount
-            percentages, view Deal Ratings, and see historical lowest prices
-            across official digital storefronts.
+          <p className="muted small" style={{ margin: 0 }}>
+            Compare live USD prices, discounts, Deal Ratings, and historical
+            lowest prices across authorized digital PC storefronts.
           </p>
-          <form
-            onSubmit={handleGameSubmit}
-            style={{ display: "flex", gap: "0.5rem", marginTop: "auto" }}
-          >
+          <form onSubmit={handleGameSubmit} style={{ display: "flex", gap: "0.5rem" }}>
             <label htmlFor="home-game-input" className="skip-link">
               PC game title
             </label>
@@ -117,19 +127,33 @@ export function HomeQuickTools() {
               nextWordMap={GAME_NEXT_WORDS}
             />
             <button type="submit" className="btn btn-primary" style={{ whiteSpace: "nowrap" }}>
-              Compare <ArrowRight size={16} aria-hidden="true" />
+              Compare <ArrowRight size={15} aria-hidden="true" />
             </button>
           </form>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+          <div>
             <Link href="/pc-game-finder" className="small" style={{ fontWeight: 600 }}>
-              Open PC Game Finder &rarr;
-            </Link>
-            <Link href="/pc-game-finder/top-deals" className="small" style={{ fontWeight: 600 }}>
-              Browse top deals &rarr;
+              Browse deals &amp; filter PC stores &rarr;
             </Link>
           </div>
         </div>
       </div>
-    </section>
+
+      <div
+        style={{
+          background: "var(--color-surface-alt)",
+          borderTop: "1px solid var(--color-border)",
+          padding: "0.65rem 1.25rem",
+          fontSize: "0.75rem",
+          color: "var(--color-text-muted)",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          gap: "0.5rem",
+        }}
+      >
+        <span>Server-proxied lookups &middot; Cached cleanly</span>
+        <span>Not medical or financial advice</span>
+      </div>
+    </div>
   );
 }

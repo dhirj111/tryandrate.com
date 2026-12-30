@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { GameFinderClient } from "@/components/GameFinderClient";
 import { RelatedGuides } from "@/components/RelatedGuides";
 import { JsonLd } from "@/components/JsonLd";
@@ -97,114 +98,140 @@ export default function PcGameFinderPage() {
         ]}
       />
 
-      <div className="container section">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">PC Game Finder</span>
-        </nav>
+      <section className="page-header-band">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">PC Game Finder</span>
+          </nav>
 
-        <header style={{ maxWidth: "740px", marginBottom: "1.5rem" }}>
-          <h1>PC Game Finder</h1>
-          <p className="muted" style={{ fontSize: "1.05rem" }}>
-            Search any PC game to compare live USD prices across authorized
-            digital storefronts, check historical lowest prices, and filter
-            current deals by price, store, and discount percentage.
-          </p>
-        </header>
-
-        <Suspense
-          fallback={
-            <div className="card">
-              <p className="muted" style={{ margin: 0 }}>
-                Loading PC Game Finder...
-              </p>
-            </div>
-          }
-        >
-          <GameFinderClient />
-        </Suspense>
-
-        <div className="prose-container prose" style={{ marginTop: "2.5rem" }}>
-          <h2>How PC Game Price Comparison Works</h2>
-          <p>
-            TryAndRate&rsquo;s PC Game Finder queries{" "}
-            <a
-              href="https://www.cheapshark.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              CheapShark
-            </a>{" "}
-            on our server to gather live promotional pricing across authorized
-            digital PC storefronts. When you search for a title or open a
-            game&rsquo;s store comparison table, all current offers are sorted so
-            the lowest available USD price is highlighted first.
-          </p>
-
-          <h2>Understanding Deal Ratings &amp; Historical Lowest Prices</h2>
-          <p>
-            A large discount percentage alone does not guarantee that a sale is
-            rare. CheapShark calculates a <strong>Deal Rating</strong> on a
-            0&ndash;10 scale by combining the discount percentage, current sale
-            price, how close the offer is to the game&rsquo;s historical lowest
-            price, and review metrics. Checking the{" "}
-            <strong>Historical Lowest Price</strong> and its date shows whether
-            the current promotion matches previous deep discounts or if the game
-            frequently drops lower during seasonal sales.
-          </p>
-
-          <h2>Why Prices Differ Between Storefronts</h2>
-          <p>
-            Digital PC stores such as Steam, GOG, Humble Store, Green Man
-            Gaming, Fanatical, and Epic Games Store run independent promotional
-            schedules. One storefront may discount a title for a weekend
-            publisher spotlight while another keeps it at full retail price.
-            Before purchasing, always confirm which DRM or launcher key (for
-            example, a Steam key, Epic key, or DRM-free GOG installer) the
-            storefront provides on its checkout page.
-          </p>
-
-          <h2>How to Filter and Compare Offers Effectively</h2>
-          <p>
-            Start by searching for a specific game title in the search bar
-            above or browsing the active deals grid. If you are shopping on a
-            budget, combine the maximum USD price filter with a minimum discount
-            threshold and sort by <strong>Deal Rating</strong> or{" "}
-            <strong>Lowest Price (USD)</strong>. When viewing a game&rsquo;s
-            comparison table, check the highlighted cheapest store alongside the
-            original retail price and historical low date—waiting for a seasonal
-            sale can often save more when a title is currently well above its
-            recorded low.
-          </p>
-
-          <h2>Currency, Pricing Updates &amp; Redirect Disclosure</h2>
-          <p>
-            All prices displayed in this tool are in <strong>US Dollars (USD)</strong>{" "}
-            exactly as reported by CheapShark. TryAndRate does not convert
-            currencies or estimate regional pricing. Storefront inventory,
-            regional availability, and sale end times change frequently, so
-            always verify the final total at checkout. Outbound store links use{" "}
-            <code>cheapshark.com/redirect</code> and may earn a commission for
-            CheapShark or its partners at no additional cost to you.
-          </p>
-
-          <RelatedGuides
-            heading="Related PC Game Buying Guides"
-            slugs={GAME_PLANNED_GUIDE_SLUGS}
-          />
-
-          <h2>Frequently Asked Questions</h2>
-          {FAQS.map((faq) => (
-            <div key={faq.q} style={{ marginBottom: "1.25rem" }}>
-              <h3 style={{ marginBottom: "0.35rem" }}>{faq.q}</h3>
-              <p className="muted" style={{ margin: 0 }}>
-                {faq.a}
-              </p>
-            </div>
-          ))}
+          <div style={{ maxWidth: "740px" }}>
+            <span className="pill-mono" style={{ marginBottom: "0.75rem" }}>
+              Powered by CheapShark &bull; All Prices in USD
+            </span>
+            <h1 style={{ marginBottom: "0.5rem" }}>PC Game Finder</h1>
+            <p className="muted" style={{ fontSize: "1.05rem", marginBottom: 0 }}>
+              Search any PC game to compare live USD prices across authorized
+              digital storefronts, check historical lowest prices, and filter
+              current deals by price, store, and discount percentage.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="band-white">
+        <div className="container">
+          <Suspense
+            fallback={
+              <div className="card">
+                <p className="muted" style={{ margin: 0 }}>
+                  Loading PC Game Finder...
+                </p>
+              </div>
+            }
+          >
+            <GameFinderClient />
+          </Suspense>
+        </div>
+      </section>
+
+      <section className="band-alt">
+        <div className="container">
+          <div className="prose-container prose">
+            <h2>How PC Game Price Comparison Works</h2>
+            <p>
+              TryAndRate&rsquo;s PC Game Finder queries{" "}
+              <a
+                href="https://www.cheapshark.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CheapShark
+              </a>{" "}
+              on our server to gather live promotional pricing across authorized
+              digital PC storefronts. When you search for a title or open a
+              game&rsquo;s store comparison table, all current offers are sorted so
+              the lowest available USD price is highlighted first.
+            </p>
+
+            <h2>Understanding Deal Ratings &amp; Historical Lowest Prices</h2>
+            <p>
+              A large discount percentage alone does not guarantee that a sale is
+              rare. CheapShark calculates a <strong>Deal Rating</strong> on a
+              0&ndash;10 scale by combining the discount percentage, current sale
+              price, how close the offer is to the game&rsquo;s historical lowest
+              price, and review metrics. Checking the{" "}
+              <strong>Historical Lowest Price</strong> and its date shows whether
+              the current promotion matches previous deep discounts or if the game
+              frequently drops lower during seasonal sales.
+            </p>
+
+            <h2>Why Prices Differ Between Storefronts</h2>
+            <p>
+              Digital PC stores such as Steam, GOG, Humble Store, Green Man
+              Gaming, Fanatical, and Epic Games Store run independent promotional
+              schedules. One storefront may discount a title for a weekend
+              publisher spotlight while another keeps it at full retail price.
+              Before purchasing, always confirm which DRM or launcher key (for
+              example, a Steam key, Epic key, or DRM-free GOG installer) the
+              storefront provides on its checkout page.
+            </p>
+
+            <h2>How to Filter and Compare Offers Effectively</h2>
+            <p>
+              Start by searching for a specific game title in the search bar
+              above or browsing the active deals grid. If you are shopping on a
+              budget, combine the maximum USD price filter with a minimum discount
+              threshold and sort by <strong>Deal Rating</strong> or{" "}
+              <strong>Lowest Price (USD)</strong>. When viewing a game&rsquo;s
+              comparison table, check the highlighted cheapest store alongside the
+              original retail price and historical low date—waiting for a seasonal
+              sale can often save more when a title is currently well above its
+              recorded low.
+            </p>
+
+            <h2>Currency, Pricing Updates &amp; Redirect Disclosure</h2>
+            <p>
+              All prices displayed in this tool are in <strong>US Dollars (USD)</strong>{" "}
+              exactly as reported by CheapShark. TryAndRate does not convert
+              currencies or estimate regional pricing. Storefront inventory,
+              regional availability, and sale end times change frequently, so
+              always verify the final total at checkout. Outbound store links use{" "}
+              <code>cheapshark.com/redirect</code> and may earn a commission for
+              CheapShark or its partners at no additional cost to you.
+            </p>
+
+            <RelatedGuides
+              heading="Related PC Game Buying Guides"
+              slugs={GAME_PLANNED_GUIDE_SLUGS}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="band-white">
+        <div className="container">
+          <div className="section-header-center">
+            <h2>Frequently asked questions</h2>
+            <p className="muted" style={{ margin: 0 }}>
+              USD pricing rules, Deal Ratings, historical lows, and storefront disclosures.
+            </p>
+          </div>
+
+          <div className="prose-container faq-list">
+            {FAQS.map((faq, idx) => (
+              <details key={faq.q} open={idx === 0} className="faq-item">
+                <summary>
+                  <span>{faq.q}</span>
+                  <ChevronDown size={17} className="faq-chevron" aria-hidden="true" />
+                </summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

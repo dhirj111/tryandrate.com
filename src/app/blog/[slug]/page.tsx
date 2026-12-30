@@ -127,19 +127,20 @@ export default async function BlogArticlePage({
         ]}
       />
 
-      <div className="container section">
-        <div className="prose-container">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/blog">Blog</Link>
-            <span aria-hidden="true">/</span>
-            <Link href={`/category/${article.categorySlug}`}>{article.categoryName}</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{article.title}</span>
-          </nav>
+      <div className="band-white">
+        <div className="container">
+          <div className="prose-container">
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/blog">Blog</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/category/${article.categorySlug}`}>{article.categoryName}</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{article.title}</span>
+            </nav>
 
-          <article className="card">
+            <article className="card card-accent-top" style={{ padding: "2rem" }}>
             <header style={{ marginBottom: "1.5rem" }}>
               <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap", marginBottom: "0.75rem" }}>
                 <Link href={`/category/${article.categorySlug}`} className="badge badge-accent" style={{ textDecoration: "none" }}>
@@ -288,6 +289,7 @@ export default async function BlogArticlePage({
               </div>
             </section>
           )}
+          </div>
         </div>
       </div>
     </>

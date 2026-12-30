@@ -29,10 +29,10 @@ export default async function CookiePolicyPage() {
     >
       <h2>1. Essential Storage</h2>
       <p>
-        TryAndRate stores your cookie consent decision in browser{" "}
-        <code>localStorage</code> under the key{" "}
-        <code>tr_cookie_consent_v1</code> so we remember whether you accepted or
-        rejected optional cookies.
+        TryAndRate stores essential UI and consent preferences in browser{" "}
+        <code>localStorage</code>: <code>tr_cookie_consent_v1</code> remembers
+        whether you accepted or rejected optional cookies, and{" "}
+        <code>tr_theme</code> remembers your Day or Night mode theme choice.
       </p>
 
       <h2>2. Analytics Cookies (GA4 &amp; Consent Mode v2)</h2>

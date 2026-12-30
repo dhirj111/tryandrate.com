@@ -42,47 +42,56 @@ export default function TopDealsPage() {
           ],
         }}
       />
-      <div className="container section">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/pc-game-finder">PC Game Finder</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Top Deals</span>
-        </nav>
+      <section className="page-header-band">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/pc-game-finder">PC Game Finder</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Top Deals</span>
+          </nav>
 
-        <header style={{ maxWidth: "740px", marginBottom: "1.5rem" }}>
-          <h1>Top PC Game Deals Now (USD)</h1>
-          <p className="muted" style={{ fontSize: "1.05rem" }}>
-            This feed lists active PC game promotions across authorized digital
-            storefronts, ranked by CheapShark&rsquo;s Deal Rating by default.
-            Deal Rating weighs discount percentage, current USD sale price,
-            historical lowest price, and review scores so standout discounts
-            appear near the top.
-          </p>
-          <p className="muted">
-            Results are refreshed from CheapShark and cached for roughly 10
-            minutes to keep browsing responsive. Use the filter bar below to
-            narrow deals by a single storefront, set a maximum USD budget,
-            require a minimum discount percentage (25%, 50%, or 75%+), or
-            re-sort by lowest price, Metacritic score, Steam reviews, or
-            recently updated offers. Click &ldquo;All stores&rdquo; on any card
-            to compare that game across every tracked storefront before buying.
-          </p>
-        </header>
+          <div style={{ maxWidth: "740px" }}>
+            <span className="pill-mono" style={{ marginBottom: "0.75rem" }}>
+              Live CheapShark Rankings &bull; USD Only
+            </span>
+            <h1 style={{ marginBottom: "0.5rem" }}>Top PC Game Deals Now (USD)</h1>
+            <p className="muted" style={{ fontSize: "1.05rem" }}>
+              This feed lists active PC game promotions across authorized digital
+              storefronts, ranked by CheapShark&rsquo;s Deal Rating by default.
+              Deal Rating weighs discount percentage, current USD sale price,
+              historical lowest price, and review scores so standout discounts
+              appear near the top.
+            </p>
+            <p className="muted" style={{ marginBottom: 0 }}>
+              Results are refreshed from CheapShark and cached for roughly 10
+              minutes to keep browsing responsive. Use the filter bar below to
+              narrow deals by a single storefront, set a maximum USD budget,
+              require a minimum discount percentage (25%, 50%, or 75%+), or
+              re-sort by lowest price, Metacritic score, Steam reviews, or
+              recently updated offers. Click &ldquo;All stores&rdquo; on any card
+              to compare that game across every tracked storefront before buying.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <Suspense
-          fallback={
-            <div className="card">
-              <p className="muted" style={{ margin: 0 }}>
-                Loading top deals...
-              </p>
-            </div>
-          }
-        >
-          <GameFinderClient initialDealsOnly />
-        </Suspense>
-      </div>
+      <section className="band-white">
+        <div className="container">
+          <Suspense
+            fallback={
+              <div className="card">
+                <p className="muted" style={{ margin: 0 }}>
+                  Loading top deals...
+                </p>
+              </div>
+            }
+          >
+            <GameFinderClient initialDealsOnly />
+          </Suspense>
+        </div>
+      </section>
     </>
   );
 }
