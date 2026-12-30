@@ -1,44 +1,97 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { TOUCHPAD_PILOT_CONFIG } from "@/config/touchpad-pilot";
 import styles from "@/app/touchpadpilot/touchpadpilot.module.css";
 
 export function TouchpadPilotTopBar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className={styles.topBar}>
-      <div className={`${styles.tpContainer} ${styles.topBarInner}`}>
+      <div className={`${styles.tpContainerWide} ${styles.topBarInner}`}>
+        {/* Left: Real App Logo + Brand */}
         <Link href="/touchpadpilot" className={styles.brand}>
           <img
             src="/touchpadpilot/media/logo.png"
             alt="Touchpad Pilot app logo"
-            width={34}
-            height={34}
+            width={32}
+            height={32}
             className={styles.brandLogo}
           />
           <span>Touchpad Pilot</span>
         </Link>
 
+        {/* Center: Desktop Navigation Links */}
         <nav className={styles.topNav} aria-label="Touchpad Pilot navigation">
-          <a href="/touchpadpilot#preview">Preview</a>
-          <a href="/touchpadpilot#screenshots">App UI</a>
+          <a href="/touchpadpilot#how-it-works">How it works</a>
           <a href="/touchpadpilot#features">Features</a>
           <a href="/touchpadpilot#downloads">Download</a>
-          <a href="/touchpadpilot#buy">Pricing</a>
+          <a href="/touchpadpilot#pricing">Pricing</a>
           <a href="/touchpadpilot#faq">FAQ</a>
         </nav>
 
-        <a
-          href={TOUCHPAD_PILOT_CONFIG.installerUrl}
-          download
-          className={styles.btnPrimary}
-        >
-          <Download size={16} aria-hidden="true" />
-          <span className={styles.tabular}>
-            Download v{TOUCHPAD_PILOT_CONFIG.version}
-          </span>
-        </a>
+        {/* Right: Actions + Mobile Toggle */}
+        <div className={styles.topActions}>
+          <a href="/touchpadpilot#pricing" className={styles.navSecondaryLink}>
+            Buy Pro ($12/yr)
+          </a>
+          <a
+            href={TOUCHPAD_PILOT_CONFIG.installerUrl}
+            download
+            className={styles.btnPrimary}
+          >
+            <span className={`${styles.hideMobile} ${styles.tabular}`}>
+              Download v{TOUCHPAD_PILOT_CONFIG.version}
+            </span>
+            <span className={styles.showMobile}>Download</span>
+          </a>
+
+          <button
+            type="button"
+            className={styles.mobileMenuBtn}
+            aria-expanded={menuOpen}
+            aria-controls="tp-mobile-drawer"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
+
+      {menuOpen && (
+        <div id="tp-mobile-drawer" className={styles.mobileDrawer}>
+          <nav aria-label="Mobile navigation" className={styles.mobileDrawerNav}>
+            <a href="/touchpadpilot#how-it-works" onClick={() => setMenuOpen(false)}>
+              How it works
+            </a>
+            <a href="/touchpadpilot#features" onClick={() => setMenuOpen(false)}>
+              Features
+            </a>
+            <a href="/touchpadpilot#downloads" onClick={() => setMenuOpen(false)}>
+              Download
+            </a>
+            <a href="/touchpadpilot#pricing" onClick={() => setMenuOpen(false)}>
+              Pricing
+            </a>
+            <a href="/touchpadpilot#faq" onClick={() => setMenuOpen(false)}>
+              FAQ
+            </a>
+            <div className={styles.mobileDrawerDivider}>
+              <a
+                href="/touchpadpilot#pricing"
+                className={styles.mobileDrawerCtaLink}
+                onClick={() => setMenuOpen(false)}
+              >
+                Buy Pro ($12/yr)
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
@@ -48,46 +101,93 @@ export function TouchpadPilotFooter() {
 
   return (
     <footer className={styles.tpFooter}>
-      <div className={`${styles.tpContainer} ${styles.tpFooterInner}`}>
-        <div className={styles.tpFooterBrand}>
-          <img
-            src="/touchpadpilot/media/logo.png"
-            alt="Touchpad Pilot logo"
-            width={28}
-            height={28}
-            className={styles.footerLogo}
-          />
-          <div>
-            <div>
-              <strong style={{ color: "#F2F4F8" }}>Touchpad Pilot</strong> by{" "}
-              <Link
-                href="/"
-                style={{ color: "#F2F4F8", textDecoration: "underline" }}
-              >
+      <div className={styles.tpContainerWide}>
+        <div className={styles.tpFooterGrid}>
+          <div className={styles.tpFooterBrandCol}>
+            <Link href="/touchpadpilot" className={styles.brand}>
+              <img
+                src="/touchpadpilot/media/logo.png"
+                alt="Touchpad Pilot app logo"
+                width={28}
+                height={28}
+                className={styles.footerLogo}
+              />
+              <span>Touchpad Pilot</span>
+            </Link>
+            <p className={styles.tpFooterDesc}>
+              Windows 10 &amp; 11 Precision Touchpad control utility by{" "}
+              <Link href="/" className={styles.tpFooterInlineLink}>
                 TryAndRate
-              </Link>{" "}
-              &middot;{" "}
-              <span>Windows 10 &amp; 11 Precision Touchpad Utility</span>
-            </div>
-            <div style={{ marginTop: "0.25rem", fontSize: "0.84rem" }}>
+              </Link>
+              . Lightweight, local-first, and offline-licensed.
+            </p>
+            <p className={styles.tpFooterSupport}>
               Support:{" "}
               <a
                 href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}`}
-                style={{ color: "#4F8CFF" }}
+                className={styles.tpFooterAccentLink}
               >
                 {TOUCHPAD_PILOT_CONFIG.supportEmail}
-              </a>{" "}
-              &middot; &copy; {year} TryAndRate
-            </div>
+              </a>
+            </p>
+          </div>
+
+          <div className={styles.tpFooterCol}>
+            <h3>Product</h3>
+            <ul>
+              <li>
+                <a href="/touchpadpilot#how-it-works">How it works</a>
+              </li>
+              <li>
+                <a href="/touchpadpilot#features">Features</a>
+              </li>
+              <li>
+                <a href="/touchpadpilot#downloads">Download v{TOUCHPAD_PILOT_CONFIG.version}</a>
+              </li>
+              <li>
+                <a href="/touchpadpilot#pricing">Pricing ($12/yr)</a>
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.tpFooterCol}>
+            <h3>Resources</h3>
+            <ul>
+              <li>
+                <a href="/touchpadpilot#screenshots">Windows App UI</a>
+              </li>
+              <li>
+                <a href="/touchpadpilot#faq">FAQ</a>
+              </li>
+              <li>
+                <a href="/touchpadpilot/version.json">Release Manifest (version.json)</a>
+              </li>
+              <li>
+                <Link href="/">TryAndRate Home</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.tpFooterCol}>
+            <h3>Legal</h3>
+            <ul>
+              <li>
+                <Link href="/touchpadpilot/terms">Terms of Service &amp; EULA</Link>
+              </li>
+              <li>
+                <Link href="/touchpadpilot/privacy">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link href="/touchpadpilot/refund-policy">Refund Policy (14-Day Guarantee)</Link>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <nav className={styles.tpFooterLinks} aria-label="Touchpad Pilot legal links">
-          <Link href="/touchpadpilot/terms">Terms of Service</Link>
-          <Link href="/touchpadpilot/privacy">Privacy Policy</Link>
-          <Link href="/touchpadpilot/refund-policy">Refund Policy</Link>
-          <Link href="/">TryAndRate Home</Link>
-        </nav>
+        <div className={styles.tpFooterBottom}>
+          <span>&copy; {year} TryAndRate. All rights reserved.</span>
+          <span>Compatible with Windows 10 (1809+) &amp; Windows 11 (64-bit)</span>
+        </div>
       </div>
     </footer>
   );
