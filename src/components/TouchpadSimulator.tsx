@@ -1,81 +1,136 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { MicOff, Play, Sun, Volume2 } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  LayoutGrid,
+  MicOff,
+  Monitor,
+  Play,
+  Sliders,
+  Sun,
+  Volume2,
+} from "lucide-react";
 import styles from "@/app/touchpadpilot/touchpadpilot.module.css";
 
-interface GestureStep {
-  id: "brightness" | "volume" | "seek" | "mic";
-  num: string;
-  pillLabel: string;
-  headerBadge: string;
-  hudTitle: string;
-  hudBadge: string;
-  hudPct: number;
-  tone: "amber" | "cyan" | "blue" | "green";
-  zoneTag: string;
-  videoTime?: string;
-}
+type PhaseKey = "brightness" | "volume" | "seek" | "top";
 
-const STEPS: GestureStep[] = [
-  {
-    id: "brightness",
-    num: "1",
-    pillLabel: "Left Edge Brightness",
-    headerBadge: "Left Edge · Brightness 20% → 68%",
-    hudTitle: "Screen Brightness · 20% → 68%",
-    hudBadge: "68%",
-    hudPct: 68,
-    tone: "amber",
-    zoneTag: "BRIGHTNESS +68%",
-  },
-  {
-    id: "volume",
-    num: "2",
-    pillLabel: "Right Edge Volume",
-    headerBadge: "Right Edge · Volume 34% → 82%",
-    hudTitle: "System Volume · 34% → 82%",
-    hudBadge: "82%",
-    hudPct: 82,
-    tone: "cyan",
-    zoneTag: "VOLUME 82%",
-  },
-  {
-    id: "seek",
-    num: "3",
-    pillLabel: "Bottom Media Seek",
-    headerBadge: "Bottom Strip · Video Seek +15s",
-    hudTitle: "Video Timeline Seek",
-    hudBadge: "66%",
-    hudPct: 66,
-    tone: "blue",
-    zoneTag: "SEEK +15s",
-    videoTime: "01:12 → 02:45 / 04:10",
-  },
-  {
-    id: "mic",
-    num: "4",
-    pillLabel: "Top-Right Mic Mute",
-    headerBadge: "Top-Right · Microphone Muted",
-    hudTitle: "Microphone · Active Muted",
-    hudBadge: "MUTED",
-    hudPct: 100,
-    tone: "green",
-    zoneTag: "MIC MUTED",
-  },
+const PHASE_ORDER: PhaseKey[] = ["brightness", "volume", "seek", "top"];
+
+const LEGEND_ITEMS: { key: PhaseKey; label: string; dotClass: string }[] = [
+  { key: "brightness", label: "Left Edge: Brightness", dotClass: styles.dotYellow },
+  { key: "volume", label: "Right Edge: Volume", dotClass: styles.dotTeal },
+  { key: "seek", label: "Bottom Edge: Video Seek", dotClass: styles.dotGreen },
+  { key: "top", label: "Top Bar: Quick Actions", dotClass: styles.dotOrange },
 ];
 
-export function TouchpadSimulator() {
-  const [stepIdx, setStepIdx] = useState(0);
+function formatSeconds(sec: number): string {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(Math.floor(sec % 60)).padStart(2, "0");
+  return `${m}:${s}`;
+}
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setStepIdx((prev) => (prev + 1) % STEPS.length);
-    }, 2400);
-    return () => clearInterval(timer);
+export function TouchpadSimulator() {
+  const [phaseIdx, setPhaseIdx] = useState(0);
+  const [briVal, setBriVal] = useState(20);
+  const [volVal, setVolVal] = useState(34);
+  const [seekSec, setSeekSec] = useState(72);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const activePhase = PHASE_ORDER[phaseIdx];
+
+  const transitionToPhase = useCallback((nextIdx: number) => {
+    setPhaseIdx(nextIdx);
+    const nextKey = PHASE_ORDER[nextIdx];
+    if (nextKey === "brightness") setBriVal(20);
+    else if (nextKey === "volume") setVolVal(34);
+    else if (nextKey === "seek") setSeekSec(72);
   }, []);
 
-  const step = STEPS[stepIdx];
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Auto-cycle between the 4 gesture phases every 3.4s
+  useEffect(() => {
+    const cycleTimer = setInterval(() => {
+      const nextIdx = (phaseIdx + 1) % PHASE_ORDER.length;
+      transitionToPhase(nextIdx);
+    }, 3400);
+    return () => clearInterval(cycleTimer);
+  }, [phaseIdx, transitionToPhase]);
+
+  // Animate internal slider values per phase via interval callbacks
+  useEffect(() => {
+    if (reducedMotion || activePhase === "top") return;
+
+    if (activePhase === "brightness") {
+      const timer = setInterval(() => {
+        setBriVal((prev) => {
+          if (prev >= 76) {
+            clearInterval(timer);
+            return 76;
+          }
+          return Math.min(76, prev + 2);
+        });
+      }, 60);
+      return () => clearInterval(timer);
+    }
+
+    if (activePhase === "volume") {
+      const timer = setInterval(() => {
+        setVolVal((prev) => {
+          if (prev >= 87) {
+            clearInterval(timer);
+            return 87;
+          }
+          return Math.min(87, prev + 2);
+        });
+      }, 60);
+      return () => clearInterval(timer);
+    }
+
+    if (activePhase === "seek") {
+      const timer = setInterval(() => {
+        setSeekSec((prev) => {
+          if (prev >= 165) {
+            clearInterval(timer);
+            return 165;
+          }
+          return Math.min(165, prev + 4);
+        });
+      }, 65);
+      return () => clearInterval(timer);
+    }
+  }, [activePhase, reducedMotion]);
+
+  const handleSelectPhase = useCallback(
+    (key: PhaseKey) => {
+      const nextIdx = PHASE_ORDER.indexOf(key);
+      if (nextIdx >= 0) transitionToPhase(nextIdx);
+    },
+    [transitionToPhase]
+  );
+
+  const displayBri = reducedMotion ? 76 : briVal;
+  const displayVol = reducedMotion ? 87 : volVal;
+  const displaySeek = reducedMotion ? 165 : seekSec;
+  const seekPct = Math.round((displaySeek / 250) * 100);
+  const veilOpacity =
+    activePhase === "brightness" ? Math.max(0, ((76 - displayBri) / 56) * 0.48) : 0;
+
+  let stepBadgeText = "Left Edge · Brightness 20% → 76%";
+  if (activePhase === "volume") {
+    stepBadgeText = "Right Edge · Volume 34% → 87%";
+  } else if (activePhase === "seek") {
+    stepBadgeText = "Bottom Edge · Video Seek 01:12 → 02:45";
+  } else if (activePhase === "top") {
+    stepBadgeText = "Top Bar · Mic Mute Triggered";
+  }
 
   return (
     <div className={styles.showcaseCard}>
@@ -86,61 +141,70 @@ export function TouchpadSimulator() {
           <span>Live gesture showcase — touchpad motion synced to screen</span>
         </div>
         <span className={`${styles.showcaseStepBadge} ${styles.tabular}`}>
-          {step.headerBadge}
+          {stepBadgeText}
         </span>
       </div>
 
-      {/* Windows 11 Laptop & Touchpad Hardware Stage */}
+      {/* Laptop & Touchpad Visual Stage */}
       <div className={styles.laptopStage}>
         {/* Floating Windows 11 On-Screen HUD */}
-        <div className={styles.hudOverlay}>
-          {step.id !== "seek" ? (
+        <div className={styles.hudOverlay} aria-live="off">
+          {activePhase !== "seek" ? (
             <div className={styles.hudStandardRow}>
               <div className={styles.hudLeft}>
                 <span
                   className={`${styles.hudIconBox} ${
-                    step.tone === "amber"
+                    activePhase === "brightness"
                       ? styles.hudIconAmber
-                      : step.tone === "cyan"
+                      : activePhase === "volume"
                         ? styles.hudIconCyan
-                        : styles.hudIconGreen
+                        : styles.hudIconOrange
                   }`}
                   aria-hidden="true"
                 >
-                  {step.id === "brightness" && <Sun size={16} />}
-                  {step.id === "volume" && <Volume2 size={16} />}
-                  {step.id === "mic" && <MicOff size={16} />}
+                  {activePhase === "brightness" && <Sun size={16} />}
+                  {activePhase === "volume" && <Volume2 size={16} />}
+                  {activePhase === "top" && <MicOff size={16} />}
                 </span>
                 <div className={styles.hudTextWrap}>
                   <div className={styles.hudEyebrow}>Windows 11 On-Screen HUD</div>
                   <div className={`${styles.hudTitle} ${styles.tabular}`}>
-                    {step.hudTitle}
+                    {activePhase === "brightness" &&
+                      `Screen Brightness · 20% → ${displayBri}%`}
+                    {activePhase === "volume" &&
+                      `Master Volume · 34% → ${displayVol}%`}
+                    {activePhase === "top" && "Microphone · Muted Instantly"}
                   </div>
                 </div>
               </div>
+
               <div className={styles.hudRight}>
-                <div className={styles.hudProgressTrack}>
-                  <div
-                    className={`${styles.hudProgressFill} ${
-                      step.tone === "amber"
-                        ? styles.fillAmber
-                        : step.tone === "cyan"
-                          ? styles.fillCyan
-                          : styles.fillGreen
-                    }`}
-                    style={{ width: `${step.hudPct}%` }}
-                  />
-                </div>
+                {activePhase !== "top" && (
+                  <div className={styles.hudProgressTrack}>
+                    <div
+                      className={`${styles.hudProgressFill} ${
+                        activePhase === "brightness"
+                          ? styles.fillAmber
+                          : styles.fillCyan
+                      }`}
+                      style={{
+                        width: `${activePhase === "brightness" ? displayBri : displayVol}%`,
+                      }}
+                    />
+                  </div>
+                )}
                 <span
                   className={`${styles.hudValuePill} ${styles.tabular} ${
-                    step.tone === "amber"
+                    activePhase === "brightness"
                       ? styles.pillAmber
-                      : step.tone === "cyan"
+                      : activePhase === "volume"
                         ? styles.pillCyan
-                        : styles.pillGreen
+                        : styles.pillOrange
                   }`}
                 >
-                  {step.hudBadge}
+                  {activePhase === "brightness" && `${displayBri}%`}
+                  {activePhase === "volume" && `${displayVol}%`}
+                  {activePhase === "top" && "Mic: Off"}
                 </span>
               </div>
             </div>
@@ -154,167 +218,159 @@ export function TouchpadSimulator() {
                   <span>Video Timeline Seek</span>
                 </div>
                 <span className={`${styles.hudVideoTime} ${styles.tabular}`}>
-                  {step.videoTime}
+                  01:12 → {formatSeconds(displaySeek)} / 04:10
                 </span>
               </div>
               <div className={styles.hudVideoTrack}>
                 <div
                   className={styles.hudVideoFill}
-                  style={{ width: `${step.hudPct}%` }}
+                  style={{ width: `${seekPct}%` }}
                 />
                 <div
                   className={styles.hudVideoThumb}
-                  style={{ left: `${step.hudPct}%` }}
+                  style={{ left: `${seekPct}%` }}
                 />
               </div>
             </div>
           )}
         </div>
 
-        {/* Crisp Vector Windows 11 Laptop Placeholder Hardware + Animated Touchpad Overlay */}
+        {/* Zoomed-In Windows 11 Laptop Photo + Perspective Glowing Touchpad Light Bars */}
         <div
           className={styles.laptopVisualBox}
           role="region"
           aria-label="Touchpad Pilot live gesture showcase on a Windows 11 laptop"
         >
-          {/* Laptop Screen + Keyboard Placeholder Visual (SVG hardware mockup) */}
-          <svg
-            viewBox="0 0 800 600"
-            className={styles.laptopSvg}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/touchpadpilot/media/laptop_zoomed_hero.jpg"
+            alt="Zoomed-in Windows 11 laptop showing screen display, keyboard, and large precision touchpad"
+            width={1200}
+            height={896}
+            loading="eager"
+            fetchPriority="high"
+            className={styles.laptopHeroImg}
+          />
+
+          {/* Dynamic Screen Brightness Veil (visually dims/brightens laptop display during Brightness phase) */}
+          <div
+            className={styles.screenBrightnessVeil}
+            style={{ opacity: veilOpacity.toFixed(2) }}
             aria-hidden="true"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <defs>
-              <linearGradient id="win11bloom" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0f2547" />
-                <stop offset="48%" stopColor="#173e75" />
-                <stop offset="100%" stopColor="#0b1526" />
-              </linearGradient>
-              <radialGradient id="win11glow" cx="50%" cy="46%" r="55%">
-                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.55" />
-                <stop offset="55%" stopColor="#1d4ed8" stopOpacity="0.24" />
-                <stop offset="100%" stopColor="#09101c" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#353b46" />
-                <stop offset="15%" stopColor="#262b35" />
-                <stop offset="100%" stopColor="#181b22" />
-              </linearGradient>
-            </defs>
+          />
 
-            {/* Backdrop */}
-            <rect width="800" height="600" fill="#12151c" />
-
-            {/* Open Display Lid */}
-            <rect x="64" y="16" width="672" height="270" rx="14" fill="#0b0d12" stroke="#2c3340" strokeWidth="2" />
-            <rect x="78" y="28" width="644" height="246" rx="6" fill="url(#win11bloom)" />
-            <ellipse cx="400" cy="154" rx="220" ry="120" fill="url(#win11glow)" />
-            {/* Stylized Windows 11 Bloom Petals */}
-            <path d="M270 215 C325 110, 445 95, 515 170 C455 150, 345 168, 270 215 Z" fill="#60a5fa" opacity="0.34" />
-            <path d="M310 230 C370 140, 480 120, 545 190 C480 185, 385 195, 310 230 Z" fill="#38bdf8" opacity="0.24" />
-            {/* Taskbar */}
-            <rect x="78" y="256" width="644" height="18" fill="#0f172a" opacity="0.82" />
-            <rect x="370" y="262" width="60" height="6" rx="3" fill="#4f8cff" opacity="0.7" />
-
-            {/* Hinge + Keyboard Deck */}
-            <rect x="190" y="286" width="420" height="8" rx="3" fill="#11141a" />
-            <polygon points="56,294 744,294 780,590 20,590" fill="url(#chassisGrad)" stroke="#384050" strokeWidth="1.5" />
-
-            {/* Recessed Keyboard Grid */}
-            <rect x="108" y="308" width="584" height="96" rx="6" fill="#11141b" stroke="#2c3240" strokeWidth="1" />
-            {[0, 1, 2, 3].map((row) =>
-              Array.from({ length: 14 }).map((_, col) => (
-                <rect
-                  key={`${row}-${col}`}
-                  x={118 + col * 40.5}
-                  y={316 + row * 21}
-                  width={34}
-                  height={16}
-                  rx="2.5"
-                  fill="#1d222d"
-                  stroke="#2f3746"
-                  strokeWidth="0.75"
-                />
-              ))
-            )}
-
-            {/* Physical Glass Precision Touchpad Base */}
-            <rect
-              x="212"
-              y="420"
-              width="376"
-              height="156"
-              rx="12"
-              fill="#14171f"
-              stroke="#3b4354"
-              strokeWidth="1.75"
-            />
-          </svg>
-
-          {/* Interactive/Animated Highlight Overlay Mapped Precisely Onto Touchpad Rect (212..588 / 800, 420..576 / 600) */}
-          <div className={styles.touchpadOverlayRect} aria-hidden="true">
-            {/* Left Edge Brightness Rail */}
+          {/* Perspective Touchpad Light Bars Overlay */}
+          <div className={styles.touchpadPerspectiveOverlay} aria-hidden="true">
+            {/* 1. Top Quick-Action Strip (Warm Orange Glow) */}
             <div
-              className={`${styles.zoneRailLeft} ${
-                step.id === "brightness" ? styles.zoneActiveAmber : ""
+              className={`${styles.tpLightZone} ${styles.tpZoneTop} ${styles.tpGlowOrange} ${
+                activePhase === "top" ? styles.tpActive : ""
               }`}
             >
-              <span className={styles.zonePillTag}>BRIGHTNESS</span>
+              <span className={styles.tpTopActionItem}>
+                <Sliders size={10} />
+                <span>Shot</span>
+              </span>
+              <span className={styles.tpTopActionItem}>
+                <Monitor size={10} />
+                <span>Desktop</span>
+              </span>
+              <span className={styles.tpTopActionItem}>
+                <LayoutGrid size={10} />
+                <span>Tasks</span>
+              </span>
+              <span className={styles.tpTopActionItem}>
+                <Play size={10} />
+                <span>Play</span>
+              </span>
+              <span
+                className={`${styles.tpTopMuteItem} ${
+                  activePhase === "top" ? styles.tpTopMuteActive : ""
+                }`}
+              >
+                <MicOff size={10} />
+                <span className={styles.tpMuteLabel}>Mute</span>
+              </span>
             </div>
 
-            {/* Right Edge Volume Rail */}
+            {/* 2. Left Edge Bar: Vibrant Yellow Brightness Light Slider */}
             <div
-              className={`${styles.zoneRailRight} ${
-                step.id === "volume" ? styles.zoneActiveCyan : ""
+              className={`${styles.tpLightZone} ${styles.tpZoneBrightness} ${styles.tpGlowYellow} ${
+                activePhase === "brightness" ? styles.tpActive : ""
               }`}
             >
-              <span className={styles.zonePillTag}>VOLUME</span>
+              <div
+                className={styles.tpFillBrightness}
+                style={{ height: `${displayBri}%` }}
+              >
+                <div className={styles.tpDragEdgeYellow} />
+              </div>
+              <Sun size={12} className={styles.tpZoneIconYellow} />
+              <span className={`${styles.tpPillTag} ${styles.tpPillTagLeft} ${styles.tpPillTagYellow}`}>
+                Screen brightness
+              </span>
             </div>
 
-            {/* Bottom Strip Seek */}
+            {/* 3. Right Edge Bar: Vibrant Teal/Cyan Volume Light Slider */}
             <div
-              className={`${styles.zoneStripBottom} ${
-                step.id === "seek" ? styles.zoneActiveBlue : ""
+              className={`${styles.tpLightZone} ${styles.tpZoneVolume} ${styles.tpGlowCyan} ${
+                activePhase === "volume" ? styles.tpActive : ""
               }`}
             >
-              <span className={styles.zonePillTag}>SEEK +15s</span>
+              <div
+                className={styles.tpFillVolume}
+                style={{ height: `${displayVol}%` }}
+              >
+                <div className={styles.tpDragEdgeCyan} />
+              </div>
+              <Volume2 size={12} className={styles.tpZoneIconCyan} />
+              <span className={`${styles.tpPillTag} ${styles.tpPillTagRight} ${styles.tpPillTagCyan}`}>
+                Volume
+              </span>
             </div>
 
-            {/* Top-Right Corner Mic Mute */}
+            {/* 4. Bottom Edge Bar: Vibrant Green Video Seek Light Slider */}
             <div
-              className={`${styles.zoneCornerTopRight} ${
-                step.id === "mic" ? styles.zoneActiveGreen : ""
+              className={`${styles.tpLightZone} ${styles.tpZoneSeek} ${styles.tpGlowGreen} ${
+                activePhase === "seek" ? styles.tpActive : ""
               }`}
             >
-              <span className={styles.zonePillTag}>MIC MUTE</span>
-            </div>
-
-            {/* Center Untouched Zone Label */}
-            <div className={styles.padCenterLabel}>
-              Normal Cursor &amp; 2-Finger Scroll
+              <div
+                className={styles.tpFillSeek}
+                style={{ width: `${seekPct}%` }}
+              >
+                <div className={styles.tpDragEdgeGreen} />
+              </div>
+              <span className={styles.tpSeekArrowLeft}>«</span>
+              <span className={styles.tpSeekArrowRight}>»</span>
+              <span className={`${styles.tpPillTag} ${styles.tpPillTagTop} ${styles.tpPillTagGreen}`}>
+                Video seek
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom 4-Gesture Step Switcher Pills */}
-      <div className={styles.showcasePills} role="tablist" aria-label="Gesture showcase steps">
-        {STEPS.map((item, idx) => {
-          const active = idx === stepIdx;
+      {/* Gesture Legend Strip matching Stitch */}
+      <div className={styles.legendStrip}>
+        {LEGEND_ITEMS.map((item, idx) => {
+          const isActive = item.key === activePhase;
           return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setStepIdx(idx)}
-              className={`${styles.showcasePill} ${active ? styles.showcasePillActive : ""}`}
-            >
-              <span className={`${styles.showcasePillNum} ${styles.tabular}`}>
-                {item.num}
-              </span>
-              <span>{item.pillLabel}</span>
-            </button>
+            <React.Fragment key={item.key}>
+              {idx > 0 && (
+                <span className={styles.legendSep} aria-hidden="true">
+                  •
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => handleSelectPhase(item.key)}
+                className={`${styles.legendBtn} ${isActive ? styles.legendBtnActive : ""}`}
+              >
+                <span className={`${styles.legendDot} ${item.dotClass}`} aria-hidden="true" />
+                <span>{item.label}</span>
+              </button>
+            </React.Fragment>
           );
         })}
       </div>

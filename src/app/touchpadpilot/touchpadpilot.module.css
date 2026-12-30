@@ -548,6 +548,11 @@
   color: #2dd4bf;
 }
 
+.hudIconOrange {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fdba74;
+}
+
 .hudIconGreen {
   background: rgba(34, 197, 94, 0.2);
   color: #4ade80;
@@ -632,6 +637,11 @@
   color: #86efac;
 }
 
+.pillOrange {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fed7aa;
+}
+
 .hudVideoRow {
   display: flex;
   flex-direction: column;
@@ -708,198 +718,421 @@
   user-select: none;
 }
 
-.laptopSvg {
+.laptopHeroImg {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   display: block;
-}
-
-/* Touchpad Zone Overlay mapped over SVG Touchpad rect (x=26.5%..73.5%, y=70%..96%) */
-.touchpadOverlayRect {
-  position: absolute;
-  left: 26.5%;
-  top: 70%;
-  width: 47%;
-  height: 26%;
-  border-radius: 8px;
   pointer-events: none;
 }
 
-.zoneRailLeft,
-.zoneRailRight,
-.zoneStripBottom,
-.zoneCornerTopRight {
+.screenBrightnessVeil {
+  display: none;
   position: absolute;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  opacity: 0.42;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 250ms var(--tp-ease-state), box-shadow 250ms var(--tp-ease-state), border-color 250ms var(--tp-ease-state);
-}
-
-.zoneRailLeft {
-  left: 3%;
-  top: 12%;
-  bottom: 18%;
-  width: 14%;
-  background: rgba(250, 204, 21, 0.14);
-}
-
-.zoneRailRight {
-  right: 3%;
-  top: 12%;
-  bottom: 18%;
-  width: 14%;
-  background: rgba(45, 212, 191, 0.14);
-}
-
-.zoneStripBottom {
-  left: 19%;
-  right: 19%;
-  bottom: 5%;
-  height: 17%;
-  background: rgba(59, 130, 246, 0.18);
-}
-
-.zoneCornerTopRight {
-  right: 3%;
-  top: 4%;
-  width: 24%;
-  height: 22%;
-  background: rgba(34, 197, 94, 0.16);
-}
-
-.zonePillTag {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 2px 6px;
+  top: 1.5%;
+  left: 6.5%;
+  right: 6.5%;
+  height: 29.5%;
   border-radius: 4px;
-  background: rgba(15, 23, 42, 0.92);
-  color: #f8fafc;
-  white-space: nowrap;
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 220ms var(--tp-ease-out), transform 220ms var(--tp-ease-out);
+  background: #000000;
+  pointer-events: none;
+  transition: opacity 200ms ease;
 }
 
-.zoneActiveAmber,
-.zoneActiveCyan,
-.zoneActiveBlue,
-.zoneActiveGreen {
+@media (min-width: 640px) {
+  .screenBrightnessVeil {
+    display: block;
+  }
+}
+
+/* Perspective Touchpad Overlay Mapped Precisely Onto Laptop Photograph */
+.touchpadPerspectiveOverlay {
+  position: absolute;
+  z-index: 10;
+  top: 62.2%;
+  left: 24.5%;
+  width: 51%;
+  height: 28.8%;
+  transform: perspective(700px) rotateX(12deg);
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  padding: 6px;
+}
+
+.tpLightZone {
+  position: absolute;
+  border-radius: 5px;
+  opacity: 0.42;
+  transition:
+    opacity 300ms var(--tp-ease-state),
+    box-shadow 300ms var(--tp-ease-state),
+    border-color 300ms var(--tp-ease-state);
+}
+
+.tpLightZone.tpActive {
   opacity: 1;
 }
 
-.zoneActiveAmber {
-  border-color: rgba(250, 204, 21, 0.85);
-  box-shadow: 0 0 18px rgba(250, 204, 21, 0.5), inset 0 0 10px rgba(250, 204, 21, 0.25);
+.tpGlowYellow.tpActive {
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.55), inset 0 0 10px rgba(250, 204, 21, 0.25);
 }
 
-.zoneActiveCyan {
-  border-color: rgba(45, 212, 191, 0.85);
-  box-shadow: 0 0 18px rgba(45, 212, 191, 0.5), inset 0 0 10px rgba(45, 212, 191, 0.25);
+.tpGlowCyan.tpActive {
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.55), inset 0 0 10px rgba(45, 212, 191, 0.25);
 }
 
-.zoneActiveBlue {
-  border-color: rgba(59, 130, 246, 0.85);
-  box-shadow: 0 0 18px rgba(59, 130, 246, 0.5), inset 0 0 10px rgba(59, 130, 246, 0.25);
+.tpGlowGreen.tpActive {
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.55), inset 0 0 10px rgba(34, 197, 94, 0.25);
 }
 
-.zoneActiveGreen {
-  border-color: rgba(34, 197, 94, 0.85);
-  box-shadow: 0 0 18px rgba(34, 197, 94, 0.5), inset 0 0 10px rgba(34, 197, 94, 0.25);
+.tpGlowOrange.tpActive {
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.55), inset 0 0 10px rgba(249, 115, 22, 0.2);
 }
 
-.zoneActiveAmber .zonePillTag,
-.zoneActiveCyan .zonePillTag,
-.zoneActiveBlue .zonePillTag,
-.zoneActiveGreen .zonePillTag {
+/* 1. Top Quick-Action Strip */
+.tpZoneTop {
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  height: 22%;
+  border: 1px solid rgba(251, 146, 60, 0.75);
+  background: rgba(67, 20, 7, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 6px;
+}
+
+.tpTopActionItem {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono), monospace;
+  font-size: 8.5px;
+  color: rgba(254, 215, 170, 0.9);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+@media (min-width: 640px) {
+  .tpTopActionItem {
+    display: inline-flex;
+  }
+}
+
+.tpTopMuteItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono), monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #ffedd5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.tpTopMuteActive {
+  background: rgba(249, 115, 22, 0.75);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.85);
+}
+
+.tpMuteLabel {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tpMuteLabel {
+    display: inline;
+  }
+}
+
+/* 2. Left Edge: Brightness */
+.tpZoneBrightness {
+  left: 6px;
+  top: 27%;
+  bottom: 6px;
+  width: 10.5%;
+  border: 1px solid rgba(253, 224, 71, 0.8);
+  background: rgba(66, 32, 6, 0.35);
+  overflow: visible;
+  display: flex;
+  align-items: flex-end;
+}
+
+.tpFillBrightness {
+  position: relative;
+  width: 100%;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(to top, rgba(250, 204, 21, 0.35), rgba(250, 204, 21, 0.82));
+  transition: height 75ms linear;
+}
+
+.tpDragEdgeYellow {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-radius: 9999px;
+  background: #fef08a;
+  box-shadow: 0 0 12px rgba(254, 240, 138, 0.95);
+}
+
+.tpZoneIconYellow {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fef08a;
+  pointer-events: none;
+}
+
+/* 3. Right Edge: Volume */
+.tpZoneVolume {
+  right: 6px;
+  top: 27%;
+  bottom: 6px;
+  width: 10.5%;
+  border: 1px solid rgba(94, 234, 212, 0.8);
+  background: rgba(4, 47, 46, 0.35);
+  overflow: visible;
+  display: flex;
+  align-items: flex-end;
+}
+
+.tpFillVolume {
+  position: relative;
+  width: 100%;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(to top, rgba(45, 212, 191, 0.35), rgba(45, 212, 191, 0.85));
+  transition: height 75ms linear;
+}
+
+.tpDragEdgeCyan {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-radius: 9999px;
+  background: #99f6e4;
+  box-shadow: 0 0 12px rgba(153, 246, 228, 0.95);
+}
+
+.tpZoneIconCyan {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #99f6e4;
+  pointer-events: none;
+}
+
+/* 4. Bottom Edge: Video Seek */
+.tpZoneSeek {
+  bottom: 6px;
+  left: 14%;
+  right: 14%;
+  height: 20%;
+  border: 1px solid rgba(74, 222, 128, 0.8);
+  background: rgba(5, 46, 22, 0.35);
+  overflow: visible;
+  display: flex;
+  align-items: center;
+}
+
+.tpFillSeek {
+  position: relative;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(to right, rgba(34, 197, 94, 0.35), rgba(34, 197, 94, 0.85));
+  transition: width 75ms linear;
+}
+
+.tpDragEdgeGreen {
+  position: absolute;
+  right: -4px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  border-radius: 9999px;
+  background: #bbf7d0;
+  box-shadow: 0 0 12px rgba(187, 247, 208, 0.95);
+}
+
+.tpSeekArrowLeft,
+.tpSeekArrowRight {
+  display: none;
+  position: absolute;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  color: rgba(187, 247, 208, 0.9);
+}
+
+.tpSeekArrowLeft {
+  left: 8px;
+}
+
+.tpSeekArrowRight {
+  right: 8px;
+}
+
+@media (min-width: 640px) {
+  .tpSeekArrowLeft,
+  .tpSeekArrowRight {
+    display: inline;
+  }
+}
+
+/* Floating Pill Tags next to active touchpad zones */
+.tpPillTag {
+  display: none;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+@media (min-width: 640px) {
+  .tpPillTag {
+    display: inline-flex;
+  }
+}
+
+.tpLightZone.tpActive .tpPillTag {
   opacity: 1;
   transform: scale(1);
 }
 
-.padCenterLabel {
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  top: 34%;
-  bottom: 28%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(8px, 1.1vw, 10.5px);
-  color: rgba(242, 244, 248, 0.45);
-  border: 1px dashed rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  padding: 0 4px;
+.tpPillTagLeft {
+  left: 135%;
+  top: 50%;
+  transform: translateY(-50%) scale(0.92);
 }
 
-.showcasePills {
-  background: var(--tp-surface);
-  padding: 0.65rem;
-  border-top: 1px solid var(--tp-outline);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+.tpLightZone.tpActive .tpPillTagLeft {
+  transform: translateY(-50%) scale(1);
 }
 
-@media (min-width: 640px) {
-  .showcasePills {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.tpPillTagRight {
+  right: 135%;
+  top: 50%;
+  transform: translateY(-50%) scale(0.92);
 }
 
-.showcasePill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.55rem;
-  border-radius: 6px;
-  border: 1px solid var(--tp-outline);
+.tpLightZone.tpActive .tpPillTagRight {
+  transform: translateY(-50%) scale(1);
+}
+
+.tpPillTagTop {
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.92);
+}
+
+.tpLightZone.tpActive .tpPillTagTop {
+  transform: translateX(-50%) scale(1);
+}
+
+.tpPillTagYellow {
+  border: 1px solid rgba(253, 224, 71, 0.8);
+  background: rgba(250, 204, 21, 0.22);
+  color: #fef9c3;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+
+.tpPillTagCyan {
+  border: 1px solid rgba(94, 234, 212, 0.8);
+  background: rgba(45, 212, 191, 0.22);
+  color: #ccfbf1;
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.45);
+}
+
+.tpPillTagGreen {
+  border: 1px solid rgba(74, 222, 128, 0.8);
+  background: rgba(34, 197, 94, 0.22);
+  color: #dcfce7;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+}
+
+/* Bottom Gesture Legend Strip matching Stitch */
+.legendStrip {
   background: var(--tp-surface-alt);
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--tp-outline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
   color: var(--tp-ink-secondary);
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    transform 160ms var(--tp-ease-out),
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
 }
 
-.showcasePill:active {
-  transform: scale(0.97);
-}
-
-.showcasePillActive {
-  background: var(--tp-brand-tint);
-  border-color: var(--tp-primary);
-  color: var(--tp-primary);
-}
-
-.showcasePillNum {
-  width: 17px;
-  height: 17px;
-  border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.08);
+.legendBtn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.2rem;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.65rem;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--tp-ink-secondary);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.legendBtn:hover {
+  color: var(--tp-ink);
+}
+
+.legendBtnActive {
+  font-weight: 600;
+  color: var(--tp-primary-pressed);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
   flex-shrink: 0;
 }
 
-.showcasePillActive .showcasePillNum {
-  background: var(--tp-primary);
-  color: var(--tp-on-primary);
+.dotYellow {
+  background: #facc15;
+}
+
+.dotTeal {
+  background: #2dd4bf;
+}
+
+.dotGreen {
+  background: #22c55e;
+}
+
+.dotOrange {
+  background: #f97316;
+}
+
+.legendSep {
+  color: var(--tp-ink-muted);
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .legendSep {
+    display: inline;
+  }
 }
 
 /* Band Sections */
@@ -1031,6 +1264,7 @@
 .compareCardFix {
   background: var(--tp-surface);
   border: 1.5px solid var(--tp-brand-border);
+  border-top: 3px solid var(--tp-primary);
   box-shadow: var(--tp-shadow-fluent);
 }
 
@@ -1451,9 +1685,40 @@
   word-break: break-all;
 }
 
+.checksumCodeRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
 .checksumCodeWrap code {
   font-size: 0.76rem;
   color: var(--tp-primary);
+}
+
+.copyHashBtn {
+  appearance: none;
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-outline-hover);
+  color: var(--tp-ink);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.copyHashBtn:hover {
+  background: var(--tp-surface-alt);
+}
+
+.copyHashBtnDone {
+  color: var(--tp-success);
+  border-color: var(--tp-success);
 }
 
 /* 3-Step Timeline */
@@ -1701,16 +1966,15 @@
   color: var(--tp-ink);
 }
 
-.faqPlus {
+.faqChevron {
   color: var(--tp-ink-muted);
-  font-family: var(--font-mono), monospace;
-  font-size: 1.15rem;
   flex-shrink: 0;
-  transition: transform 160ms var(--tp-ease-out);
+  transition: transform 200ms var(--tp-ease-out), color 150ms ease;
 }
 
-.faqItem[open] .faqPlus {
-  transform: rotate(45deg);
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
+  color: var(--tp-primary);
 }
 
 .faqItem p {
@@ -1925,8 +2189,7 @@
   .btnPrimary:active,
   .btnSecondary:active,
   .mobileMenuBtn:active,
-  .galleryTab:active,
-  .showcasePill:active {
+  .galleryTab:active {
     transform: none;
   }
 
@@ -1934,10 +2197,12 @@
   .hudProgressFill,
   .hudVideoFill,
   .hudVideoThumb,
-  .zoneRailLeft,
-  .zoneRailRight,
-  .zoneStripBottom,
-  .zoneCornerTopRight {
+  .tpLightZone,
+  .tpFillBrightness,
+  .tpFillVolume,
+  .tpFillSeek,
+  .tpPillTag,
+  .faqChevron {
     transition: opacity 150ms ease;
     transform: none;
     filter: none;

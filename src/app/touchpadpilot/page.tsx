@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Check,
+  ChevronDown,
   Download,
   FileArchive,
   Gamepad2,
@@ -21,6 +22,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/JsonLd";
 import { TouchpadSimulator } from "@/components/TouchpadSimulator";
 import { TouchpadPilotScreenshots } from "@/components/TouchpadPilotScreenshots";
+import { CopyHashButton } from "@/components/CopyHashButton";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getSiteUrl();
@@ -493,9 +495,12 @@ export default function TouchpadPilotPage() {
                     <strong>Version:</strong> {TOUCHPAD_PILOT_CONFIG.version} &middot;{" "}
                     <strong>Size:</strong> {TOUCHPAD_PILOT_CONFIG.installerSize}
                   </div>
-                  <div className={styles.checksumCodeWrap}>
-                    <strong>SHA-256:</strong>{" "}
-                    <code>{TOUCHPAD_PILOT_CONFIG.installerSha256}</code>
+                  <div className={`${styles.checksumCodeWrap} ${styles.checksumCodeRow}`}>
+                    <div>
+                      <strong>SHA-256:</strong>{" "}
+                      <code>{TOUCHPAD_PILOT_CONFIG.installerSha256}</code>
+                    </div>
+                    <CopyHashButton value={TOUCHPAD_PILOT_CONFIG.installerSha256} />
                   </div>
                 </div>
               </details>
@@ -532,9 +537,12 @@ export default function TouchpadPilotPage() {
                     <strong>Version:</strong> {TOUCHPAD_PILOT_CONFIG.version} &middot;{" "}
                     <strong>Size:</strong> {TOUCHPAD_PILOT_CONFIG.webInstallerSize}
                   </div>
-                  <div className={styles.checksumCodeWrap}>
-                    <strong>SHA-256:</strong>{" "}
-                    <code>{TOUCHPAD_PILOT_CONFIG.webInstallerSha256}</code>
+                  <div className={`${styles.checksumCodeWrap} ${styles.checksumCodeRow}`}>
+                    <div>
+                      <strong>SHA-256:</strong>{" "}
+                      <code>{TOUCHPAD_PILOT_CONFIG.webInstallerSha256}</code>
+                    </div>
+                    <CopyHashButton value={TOUCHPAD_PILOT_CONFIG.webInstallerSha256} />
                   </div>
                   <div style={{ marginTop: "0.35rem" }}>
                     <a
@@ -565,7 +573,7 @@ export default function TouchpadPilotPage() {
             <div className={styles.stepsLine} aria-hidden="true" />
             <div className={styles.stepsGrid}>
               <div className={styles.stepItem}>
-                <span className={`${styles.stepNum} ${styles.tabular}`}>1</span>
+                <span className={`${styles.stepNum} ${styles.tabular}`}>01</span>
                 <h3>Install &amp; try free for 14 days</h3>
                 <p>
                   Run Touchpad Pilot on Windows 10 or 11. Full sliders, corner
@@ -573,7 +581,7 @@ export default function TouchpadPilotPage() {
                 </p>
               </div>
               <div className={styles.stepItem}>
-                <span className={`${styles.stepNum} ${styles.tabular}`}>2</span>
+                <span className={`${styles.stepNum} ${styles.tabular}`}>02</span>
                 <h3>Purchase annual Pro license ($12/yr)</h3>
                 <p>
                   Complete secure checkout via our Merchant of Record. Local
@@ -582,7 +590,7 @@ export default function TouchpadPilotPage() {
                 </p>
               </div>
               <div className={styles.stepItem}>
-                <span className={`${styles.stepNum} ${styles.tabular}`}>3</span>
+                <span className={`${styles.stepNum} ${styles.tabular}`}>03</span>
                 <h3>Activate offline in one click</h3>
                 <p>
                   Open Touchpad Pilot from your system tray, go to{" "}
@@ -747,9 +755,7 @@ export default function TouchpadPilotPage() {
               <details key={item.question} className={styles.faqItem}>
                 <summary>
                   <span>{item.question}</span>
-                  <span className={styles.faqPlus} aria-hidden="true">
-                    +
-                  </span>
+                  <ChevronDown size={17} className={styles.faqChevron} aria-hidden="true" />
                 </summary>
                 <p>{item.answer}</p>
               </details>
