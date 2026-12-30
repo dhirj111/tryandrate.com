@@ -243,47 +243,49 @@ export default async function PrivacyPolicyPage() {
       </ul>
 
       <h2>6. Data Retention Schedule</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Data Category</th>
-            <th>Purpose</th>
-            <th>Retention Period</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Food product API cache</td>
-            <td>Reduce upstream Open Food Facts load</td>
-            <td>Up to 24 hours (automatic TTL expiry)</td>
-          </tr>
-          <tr>
-            <td>PC game deal API cache</td>
-            <td>Keep USD deal tables responsive</td>
-            <td>~10 minutes for deals; longer for store lists (TTL expiry)</td>
-          </tr>
-          <tr>
-            <td>Hashed IP rate-limit counters</td>
-            <td>Abuse &amp; scraping protection</td>
-            <td>60 seconds to 1 hour (automatic TTL expiry)</td>
-          </tr>
-          <tr>
-            <td>Contact form messages</td>
-            <td>Reply to reader &amp; support inquiries</td>
-            <td>Retained while resolving or until archived/deleted on request</td>
-          </tr>
-          <tr>
-            <td>Touchpad Pilot anonymous telemetry</td>
-            <td>Version compatibility &amp; install counts</td>
-            <td>Anonymous UUID retained until deletion requested</td>
-          </tr>
-          <tr>
-            <td>Consent &amp; theme keys</td>
-            <td>Remember cookie &amp; UI choices</td>
-            <td>In your browser until cleared or updated via Cookie settings</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="table-scroll-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Purpose</th>
+              <th>Retention Period</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Food product API cache</td>
+              <td>Reduce upstream Open Food Facts load</td>
+              <td>Up to 24 hours (automatic TTL expiry)</td>
+            </tr>
+            <tr>
+              <td>PC game deal API cache</td>
+              <td>Keep USD deal tables responsive</td>
+              <td>~10 minutes for deals; longer for store lists (TTL expiry)</td>
+            </tr>
+            <tr>
+              <td>Hashed IP rate-limit counters</td>
+              <td>Abuse &amp; scraping protection</td>
+              <td>60 seconds to 1 hour (automatic TTL expiry)</td>
+            </tr>
+            <tr>
+              <td>Contact form messages</td>
+              <td>Reply to reader &amp; support inquiries</td>
+              <td>Retained while resolving or until archived/deleted on request</td>
+            </tr>
+            <tr>
+              <td>Touchpad Pilot anonymous telemetry</td>
+              <td>Version compatibility &amp; install counts</td>
+              <td>Anonymous UUID retained until deletion requested</td>
+            </tr>
+            <tr>
+              <td>Consent &amp; theme keys</td>
+              <td>Remember cookie &amp; UI choices</td>
+              <td>In your browser until cleared or updated via Cookie settings</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>7. Security Safeguards &amp; International Transfers</h2>
       <p>

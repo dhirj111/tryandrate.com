@@ -151,6 +151,42 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 439px) {
+  .tpContainer,
+  .tpContainerWide {
+    padding: 0 0.85rem;
+  }
+
+  .topBarInner {
+    gap: 0.45rem;
+  }
+
+  .brand {
+    gap: 0.42rem;
+    font-size: 0.9rem;
+  }
+
+  .brandLogo {
+    width: 26px;
+    height: 26px;
+  }
+
+  .topActions {
+    gap: 0.4rem;
+  }
+
+  .topBar .btnPrimary {
+    height: 36px;
+    padding: 0 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .mobileMenuBtn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 .navSecondaryLink {
   display: none;
   font-size: 0.875rem;
