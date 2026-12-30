@@ -136,10 +136,7 @@ export function TouchpadSimulator() {
     <div className={styles.showcaseCard}>
       {/* Top Frame Header Bar */}
       <div className={styles.showcaseHeader}>
-        <div className={styles.showcaseStatus}>
-          <span className={styles.statusDot} aria-hidden="true" />
-          <span>Live gesture showcase — touchpad motion synced to screen</span>
-        </div>
+        <span className={styles.statusDot} aria-hidden="true" />
         <span className={`${styles.showcaseStepBadge} ${styles.tabular}`}>
           {stepBadgeText}
         </span>

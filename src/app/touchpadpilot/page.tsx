@@ -4,16 +4,16 @@ import Link from "next/link";
 import {
   Check,
   ChevronDown,
-  Code2,
   Cpu,
   Download,
+  Gamepad2,
+  Keyboard,
   Lock,
-  Mic,
-  Monitor,
+  MicOff,
+  PanelTop,
   Settings,
   ShieldCheck,
   Sliders,
-  Sparkles,
   X,
 } from "lucide-react";
 import styles from "./touchpadpilot.module.css";
@@ -64,37 +64,31 @@ const FEATURES = [
     icon: Sliders,
     title: "Always-Available Edge Controls",
     body: "Slide the left edge for screen brightness, right edge for master volume, and tap any of the 4 edge corners immediately—or remap every trigger in Settings.",
-    badge: "Zero Setup",
   },
   {
-    icon: Sparkles,
+    icon: Keyboard,
     title: "Instant Control Overlay (Ctrl / CapsLock)",
     body: "Double-tap Ctrl or hold CapsLock to pause cursor drift for precision media scrubbing, Play/Pause, Speed Up/Down, Fullscreen, and 5 quick top shortcuts.",
-    badge: "Overlay Deck",
   },
   {
-    icon: Monitor,
+    icon: PanelTop,
     title: "Live Windows 11-Style HUD Bars",
     body: "Clean edge-docked brightness, volume, timeline, and action pills appear strictly while touching and disappear immediately afterward so nothing blocks your workspace.",
-    badge: "Auto-Hide HUD",
   },
   {
-    icon: Mic,
+    icon: MicOff,
     title: "Live Microphone Mute & Status",
     body: "Mute or unmute your active microphone straight from a touchpad corner or overlay button, paired with a live sidebar and tray status readout during calls.",
-    badge: "Call Ready",
   },
   {
-    icon: Settings,
+    icon: Gamepad2,
     title: "Per-App Profiles & Game Auto-Pause",
     body: "Swap top button layouts automatically across browsers, media players, Zoom, Teams, or Discord, and auto-pause inside fullscreen games or excluded apps.",
-    badge: "Per-App Logic",
   },
   {
-    icon: Code2,
+    icon: Cpu,
     title: "Precision Raw Input + Universal Fallback",
     body: "Reads native Windows Precision Touchpad HID coordinates (Usage Page 0x0D / 0x05) for accurate zone tracking, with automatic Universal fallback on older touchpads.",
-    badge: "Raw Input HID",
   },
 ];
 
@@ -193,12 +187,7 @@ export default function TouchpadPilotPage() {
         <div className={styles.tpContainerWide}>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <span className={`${styles.platformPill} ${styles.tabular}`}>
-                Windows 10 (1809+) &amp; Windows 11 &bull; v
-                {TOUCHPAD_PILOT_CONFIG.version}
-              </span>
-
-              <h1 className={styles.heroTitle}>
+              <h1 className={styles.heroTitle} style={{ marginTop: 0 }}>
                 Control brightness, volume, and media right from your touchpad
                 edges.
               </h1>
@@ -466,7 +455,6 @@ export default function TouchpadPilotPage() {
                     <div className={styles.featureIcon}>
                       <Icon size={20} aria-hidden="true" />
                     </div>
-                    <span className={styles.featureBadge}>{feat.badge}</span>
                   </div>
                   <h3>{feat.title}</h3>
                   <p>{feat.body}</p>

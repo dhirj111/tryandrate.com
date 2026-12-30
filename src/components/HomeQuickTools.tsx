@@ -43,16 +43,6 @@ export function HomeQuickTools() {
 
   return (
     <div className="showcase-frame" role="region" aria-label="Quick Tool Launcher">
-      <div className="showcase-frame-bar">
-        <div className="showcase-frame-status">
-          <span className="showcase-live-dot" aria-hidden="true" />
-          <span>Interactive quick-launch tools — live lookups</span>
-        </div>
-        <span className="pill-mono" style={{ padding: "0.2rem 0.55rem", fontSize: "0.7rem" }}>
-          Open Food Facts &middot; CheapShark
-        </span>
-      </div>
-
       <div style={{ display: "grid", gap: "1px", background: "var(--color-border)" }}>
         {/* Tool 1: Food Ingredients Checker */}
         <div style={{ background: "var(--color-surface)", padding: "1.35rem 1.4rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
@@ -136,23 +126,6 @@ export function HomeQuickTools() {
             </Link>
           </div>
         </div>
-      </div>
-
-      <div
-        style={{
-          background: "var(--color-surface-alt)",
-          borderTop: "1px solid var(--color-border)",
-          padding: "0.65rem 1.25rem",
-          fontSize: "0.75rem",
-          color: "var(--color-text-muted)",
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          gap: "0.5rem",
-        }}
-      >
-        <span>Server-proxied lookups &middot; Cached cleanly</span>
-        <span>Not medical or financial advice</span>
       </div>
     </div>
   );

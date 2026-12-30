@@ -1,14 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Check,
-  Database,
-  FileText,
-  Gamepad2,
-  ScanBarcode,
-  ShieldCheck,
-} from "lucide-react";
+import { Gamepad2, ScanBarcode } from "lucide-react";
 import {
   getNonEmptyCategorySlugs,
   getPublicArticles,
@@ -156,16 +149,12 @@ export default async function HomePage({
         ]}
       />
 
-      {/* Band 1: Split 5/7 Hero matching Stitch / Touchpad Pilot rhythm */}
+      {/* Band 1: Split 5/7 Hero */}
       <section className="band-hero">
         <div className="container-wide">
           <div className="hero-split-grid">
             <div>
-              <span className="pill-mono">
-                Try It. Compare It. Understand It. &bull; Free Consumer Tools
-              </span>
-
-              <h1 style={{ marginTop: "1rem" }}>{config.heroTitle}</h1>
+              <h1>{config.heroTitle}</h1>
 
               <p className="muted" style={{ fontSize: "1.08rem", maxWidth: "56ch" }}>
                 {config.heroSubtitle}
@@ -188,36 +177,6 @@ export default async function HomePage({
                   <span>Compare PC Games</span>
                 </Link>
               </div>
-
-              <p
-                className="small muted"
-                style={{
-                  marginTop: "0.85rem",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.78rem",
-                }}
-              >
-                Zero sign-up required &bull; USD store comparisons &bull; ODbL food data
-              </p>
-
-              <ul className="trust-row">
-                <li>
-                  <Check size={16} color="var(--color-success)" aria-hidden="true" />
-                  <span>Human-written consumer guides</span>
-                </li>
-                <li>
-                  <Check size={16} color="var(--color-success)" aria-hidden="true" />
-                  <span>Barcode &amp; camera food lookups</span>
-                </li>
-                <li>
-                  <Check size={16} color="var(--color-success)" aria-hidden="true" />
-                  <span>Live USD historical game lows</span>
-                </li>
-                <li>
-                  <Check size={16} color="var(--color-success)" aria-hidden="true" />
-                  <span>Consent-first analytics &amp; privacy</span>
-                </li>
-              </ul>
             </div>
 
             <div>
@@ -227,52 +186,8 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Band 2: 4-Item Credibility Value Strip */}
-      <section className="value-strip-band" aria-label="Publication Standards">
-        <div className="container">
-          <div className="value-strip-grid">
-            <div className="value-strip-item">
-              <span className="value-strip-icon" aria-hidden="true">
-                <FileText size={20} />
-              </span>
-              <div>
-                <strong>Human-Written Editorial</strong>
-                <span>Hands-on product, app, game, and book impressions</span>
-              </div>
-            </div>
-            <div className="value-strip-item">
-              <span className="value-strip-icon" aria-hidden="true">
-                <Database size={20} />
-              </span>
-              <div>
-                <strong>Open Food Facts (ODbL)</strong>
-                <span>Ingredients, allergens, E-numbers, Nutri-Score &amp; NOVA</span>
-              </div>
-            </div>
-            <div className="value-strip-item">
-              <span className="value-strip-icon" aria-hidden="true">
-                <Gamepad2 size={20} />
-              </span>
-              <div>
-                <strong>Verified USD Deal Data</strong>
-                <span>Deal Ratings &amp; store comparisons via CheapShark</span>
-              </div>
-            </div>
-            <div className="value-strip-item">
-              <span className="value-strip-icon" aria-hidden="true">
-                <ShieldCheck size={20} />
-              </span>
-              <div>
-                <strong>Privacy-First Utility Design</strong>
-                <span>Hashed IP limits, local scanner &amp; GDPR controls</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 3: Featured Product Showcase */}
-      <section className="band-white" aria-label="Featured Software Product">
+      {/* Band 2: Featured Product Showcase */}
+      <section className="band-alt" aria-label="Featured Software Product">
         <div className="container">
           <div className="section-header-left" style={{ marginBottom: "1.5rem" }}>
             <h2 style={{ marginBottom: "0.4rem" }}>TryAndRate Desktop Software</h2>
@@ -339,8 +254,8 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Band 4: Latest Articles (Surface Alt Band) */}
-      <section className="band-alt" aria-labelledby="latest-articles-heading">
+      {/* Band 3: Latest Articles */}
+      <section className="band-white" aria-labelledby="latest-articles-heading">
         <div className="container">
           <div
             style={{
@@ -379,8 +294,8 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Band 5: Featured Guides + Categories + Mission */}
-      <section className="band-white" aria-labelledby="about-heading">
+      {/* Band 4: Featured Guides + Categories + Mission */}
+      <section className="band-alt" aria-labelledby="about-heading">
         <div className="container" style={{ display: "grid", gap: "3rem" }}>
           {featuredGuides.length > 0 && (
             <div>
@@ -456,9 +371,6 @@ export default async function HomePage({
                 Contact TryAndRate
               </Link>
             </div>
-            <p className="cta-banner-mono">
-              Transparent sourcing &bull; Clear privacy &amp; consent controls &bull; Not medical or financial advice
-            </p>
           </div>
         </div>
       </section>
