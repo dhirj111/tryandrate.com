@@ -59,7 +59,7 @@
 
 .tpContainerWide {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1260px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -587,7 +587,7 @@
 }
 
 .hudProgressTrack {
-  width: 96px;
+  width: 112px;
   height: 8px;
   border-radius: 9999px;
   background: var(--tp-pad-border);
@@ -1187,35 +1187,39 @@
 }
 
 .valueStripIcon {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  background: var(--tp-brand-tint);
-  border: 1px solid var(--tp-brand-border);
   color: var(--tp-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .valueStripItem strong {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--tp-ink);
 }
 
 .valueStripItem span {
   display: block;
-  font-size: 0.78rem;
-  color: var(--tp-ink-muted);
+  font-size: 0.8125rem;
+  color: var(--tp-ink-secondary);
   line-height: 1.45;
+  margin-top: 2px;
 }
 
 .sectionHeader {
   text-align: center;
-  max-width: 62ch;
+  max-width: 680px;
   margin: 0 auto 2.5rem;
+}
+
+.sectionHeaderLeft {
+  text-align: left;
+  max-width: 700px;
+  margin: 0 0 2.75rem;
 }
 
 .sectionTitle {
@@ -1252,8 +1256,8 @@
 
 .compareCardMuted,
 .compareCardFix {
-  border-radius: 10px;
-  padding: 1.65rem;
+  border-radius: 8px;
+  padding: 2rem;
 }
 
 .compareCardMuted {
@@ -1263,9 +1267,8 @@
 
 .compareCardFix {
   background: var(--tp-surface);
-  border: 1.5px solid var(--tp-brand-border);
-  border-top: 3px solid var(--tp-primary);
-  box-shadow: var(--tp-shadow-fluent);
+  border: 1px solid var(--tp-brand-border);
+  border-top: 4px solid var(--tp-primary);
 }
 
 .compareCardHeader {
@@ -1338,27 +1341,37 @@
 
 /* Native Windows App Screenshots Showcase */
 .galleryWrapper {
-  max-width: 1040px;
+  max-width: 1160px;
   margin: 0 auto;
   display: grid;
-  gap: 1.35rem;
+  gap: 2rem;
+}
+
+.galleryTabCenter {
+  display: flex;
+  justify-content: center;
 }
 
 .galleryTabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 4px;
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-outline);
+  border-radius: 8px;
+  padding: 4px;
 }
 
 .galleryTab {
-  border: 1px solid var(--tp-outline);
-  background: var(--tp-surface);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--tp-ink-secondary);
-  padding: 0.52rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 6px;
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition:
     transform 160ms var(--tp-ease-out),
@@ -1367,14 +1380,50 @@
     color 150ms ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .galleryTab:hover {
+    color: var(--tp-ink);
+    background: var(--tp-surface-alt);
+  }
+}
+
 .galleryTab:active {
   transform: scale(0.97);
 }
 
 .galleryTabActive {
-  background: var(--tp-primary);
-  border-color: var(--tp-primary);
-  color: var(--tp-on-primary);
+  background: var(--tp-brand-tint) !important;
+  border-color: var(--tp-brand-border) !important;
+  color: var(--tp-primary) !important;
+  font-weight: 600;
+}
+
+.galleryCheckIcon {
+  color: var(--tp-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.screenshotCaptionBar {
+  background: var(--tp-surface-alt);
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--tp-outline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--tp-ink-secondary);
+}
+
+.screenshotCaptionLeft {
+  font-weight: 500;
+}
+
+.screenshotCaptionRight {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.69rem;
+  color: var(--tp-ink-muted);
 }
 
 .gallerySplitCard {
@@ -1499,11 +1548,6 @@
 }
 
 .featureIcon {
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
-  background: var(--tp-brand-tint);
-  border: 1px solid var(--tp-brand-border);
   color: var(--tp-primary);
   display: inline-flex;
   align-items: center;
@@ -1556,9 +1600,27 @@
   max-width: 720px;
 }
 
+.featureBannerHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.featureBannerTag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: var(--tp-surface);
+  border: 1px solid var(--tp-outline);
+  color: var(--tp-ink-secondary);
+}
+
 .featureBannerLeft h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
+  margin: 0;
+  font-size: 1.05rem;
   color: var(--tp-ink);
 }
 
@@ -1610,7 +1672,8 @@
 }
 
 .downloadCardPrimary {
-  border-color: var(--tp-brand-border);
+  border-color: var(--tp-outline);
+  border-top: 2px solid var(--tp-primary);
   box-shadow: var(--tp-shadow-fluent);
 }
 
@@ -1769,16 +1832,16 @@
 .stepNum {
   width: 36px;
   height: 36px;
-  border-radius: 9999px;
-  background: var(--tp-surface);
-  border: 2px solid var(--tp-brand-border);
+  border-radius: 6px;
+  background: var(--tp-brand-tint);
+  border: 1px solid var(--tp-brand-border);
   color: var(--tp-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono), monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 .stepItem h3 {
@@ -1800,7 +1863,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 920px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
@@ -1821,7 +1884,7 @@
 }
 
 .pricingCardFeatured {
-  border: 1.5px solid var(--tp-primary);
+  border: 2px solid var(--tp-primary);
   box-shadow: var(--tp-shadow-fluent);
 }
 
@@ -1910,26 +1973,54 @@
 }
 
 .merchantMetaCard {
-  max-width: 920px;
+  max-width: 840px;
   margin: 1.5rem auto 0;
   background: var(--tp-surface);
   border: 1px solid var(--tp-outline);
-  border-radius: 10px;
-  padding: 1rem 1.25rem;
-  text-align: center;
-  font-size: 0.84rem;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875rem;
   color: var(--tp-ink-secondary);
   line-height: 1.6;
 }
 
+.guaranteeRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.guaranteeIcon {
+  color: var(--tp-success);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.guaranteeRow strong {
+  color: var(--tp-ink);
+}
+
+.guaranteeRow a {
+  color: var(--tp-primary);
+  font-weight: 500;
+}
+
 .pricingLegalLinks {
-  margin-top: 0.45rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--tp-outline);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55rem;
-  font-weight: 600;
-  color: var(--tp-primary);
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tp-ink-muted);
+}
+
+.pricingLegalLinks a:hover {
+  color: var(--tp-ink);
+  text-decoration: underline;
 }
 
 /* FAQ Accordion */
@@ -1989,23 +2080,29 @@
 .finalCtaBox {
   background: var(--tp-brand-tint);
   border: 1px solid var(--tp-brand-border);
-  border-radius: 14px;
-  padding: 2.75rem 1.5rem;
+  border-radius: 10px;
+  padding: 3rem 1.75rem;
   text-align: center;
-  max-width: 980px;
-  margin: 0 auto;
+}
+
+.finalCtaMono {
+  margin: 0.9rem auto 0 !important;
+  max-width: none !important;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem !important;
+  color: var(--tp-ink-secondary) !important;
 }
 
 .finalCtaBox h2 {
   margin: 0 0 0.65rem;
-  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-size: clamp(1.5rem, 2.8vw, 1.75rem);
   color: var(--tp-ink);
 }
 
 .finalCtaBox p {
   margin: 0 auto 1.5rem;
   max-width: 56ch;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--tp-ink-secondary);
 }
 
@@ -2019,9 +2116,9 @@
 /* Footer */
 .tpFooter {
   margin-top: auto;
-  background: var(--tp-surface);
+  background: var(--tp-surface-alt);
   border-top: 1px solid var(--tp-outline);
-  padding: 3rem 0 2rem;
+  padding: 3.25rem 0 2rem;
   color: var(--tp-ink-secondary);
   font-size: 0.875rem;
 }

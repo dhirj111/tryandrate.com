@@ -11,9 +11,10 @@ export function TouchpadPilotTopBar() {
 
   return (
     <header className={styles.topBar}>
-      <div className={`${styles.tpContainerWide} ${styles.topBarInner}`}>
+      <div className={`${styles.tpContainer} ${styles.topBarInner}`}>
         {/* Left: Real App Logo + Brand */}
         <Link href="/touchpadpilot" className={styles.brand}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/touchpadpilot/media/logo.png"
             alt="Touchpad Pilot app logo"
@@ -101,10 +102,11 @@ export function TouchpadPilotFooter() {
 
   return (
     <footer className={styles.tpFooter}>
-      <div className={styles.tpContainerWide}>
+      <div className={styles.tpContainer}>
         <div className={styles.tpFooterGrid}>
           <div className={styles.tpFooterBrandCol}>
             <Link href="/touchpadpilot" className={styles.brand}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/touchpadpilot/media/logo.png"
                 alt="Touchpad Pilot app logo"
@@ -112,17 +114,16 @@ export function TouchpadPilotFooter() {
                 height={28}
                 className={styles.footerLogo}
               />
-              <span>Touchpad Pilot</span>
+              <span>Touchpad Pilot by TryAndRate</span>
             </Link>
             <p className={styles.tpFooterDesc}>
-              Windows 10 &amp; 11 Precision Touchpad control utility by{" "}
+              Windows 10 &amp; 11 Precision Touchpad Control Utility by{" "}
               <Link href="/" className={styles.tpFooterInlineLink}>
                 TryAndRate
               </Link>
               . Lightweight, local-first, and offline-licensed.
             </p>
             <p className={styles.tpFooterSupport}>
-              Support:{" "}
               <a
                 href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}`}
                 className={styles.tpFooterAccentLink}
@@ -160,10 +161,10 @@ export function TouchpadPilotFooter() {
                 <a href="/touchpadpilot#faq">FAQ</a>
               </li>
               <li>
-                <a href="/touchpadpilot/version.json">Release Manifest (version.json)</a>
+                <a href="/touchpadpilot/version.json">Auto-Updater Manifest (version.json)</a>
               </li>
               <li>
-                <Link href="/">TryAndRate Home</Link>
+                <a href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}`}>Contact Support</a>
               </li>
             </ul>
           </div>
@@ -172,13 +173,16 @@ export function TouchpadPilotFooter() {
             <h3>Legal</h3>
             <ul>
               <li>
-                <Link href="/touchpadpilot/terms">Terms of Service &amp; EULA</Link>
+                <Link href="/touchpadpilot/terms">Terms of Service</Link>
               </li>
               <li>
                 <Link href="/touchpadpilot/privacy">Privacy Policy</Link>
               </li>
               <li>
-                <Link href="/touchpadpilot/refund-policy">Refund Policy (14-Day Guarantee)</Link>
+                <Link href="/touchpadpilot/refund-policy">14-Day Refund Policy</Link>
+              </li>
+              <li>
+                <Link href="/">TryAndRate Home</Link>
               </li>
             </ul>
           </div>

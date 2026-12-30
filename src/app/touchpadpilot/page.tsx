@@ -4,16 +4,16 @@ import Link from "next/link";
 import {
   Check,
   ChevronDown,
+  Code2,
+  Cpu,
   Download,
-  FileArchive,
-  Gamepad2,
-  Layers,
-  MicOff,
-  MousePointerClick,
+  Lock,
+  Mic,
+  Monitor,
+  Settings,
   ShieldCheck,
   Sliders,
   Sparkles,
-  Volume2,
   X,
 } from "lucide-react";
 import styles from "./touchpadpilot.module.css";
@@ -62,38 +62,38 @@ export function generateMetadata(): Metadata {
 const FEATURES = [
   {
     icon: Sliders,
-    title: "1. Always-Available Edge Controls",
-    body: "Slide the left edge for screen brightness, the right edge for master volume, and tap any of the 4 edge corners without changing modes—or adjust every width in Settings.",
+    title: "Always-Available Edge Controls",
+    body: "Slide the left edge for screen brightness, right edge for master volume, and tap any of the 4 edge corners immediately—or remap every trigger in Settings.",
     badge: "Zero Setup",
   },
   {
-    icon: Layers,
-    title: "2. Instant Control Overlay (Ctrl / CapsLock)",
-    body: "Double-tap Ctrl or hold CapsLock to pause cursor drift for precision media scrubbing, Play/Pause, Speed Up/Down, Fullscreen, and 5 top shortcuts (Screenshot Win+PrtScn, Desktop, Task View, Lock, Settings).",
+    icon: Sparkles,
+    title: "Instant Control Overlay (Ctrl / CapsLock)",
+    body: "Double-tap Ctrl or hold CapsLock to pause cursor drift for precision media scrubbing, Play/Pause, Speed Up/Down, Fullscreen, and 5 quick top shortcuts.",
     badge: "Overlay Deck",
   },
   {
-    icon: Volume2,
-    title: "3. Live Windows 11-Style HUD Bars",
-    body: "Edge-docked brightness, volume, timeline, and action pills appear strictly while touching and disappear automatically so nothing blocks your workspace.",
+    icon: Monitor,
+    title: "Live Windows 11-Style HUD Bars",
+    body: "Clean edge-docked brightness, volume, timeline, and action pills appear strictly while touching and disappear immediately afterward so nothing blocks your workspace.",
     badge: "Auto-Hide HUD",
   },
   {
-    icon: MicOff,
-    title: "4. Live Microphone Mute & Status",
-    body: "Mute or unmute your active microphone straight from a touchpad corner or overlay button, backed by a live tray and sidebar status readout during calls.",
+    icon: Mic,
+    title: "Live Microphone Mute & Status",
+    body: "Mute or unmute your active microphone straight from a touchpad corner or overlay button, paired with a live sidebar and tray status readout during calls.",
     badge: "Call Ready",
   },
   {
-    icon: Gamepad2,
-    title: "5. Per-App Profiles & Game Auto-Pause",
-    body: "Swap top button presets automatically as you switch between browsers, video players, Zoom, Teams, or Discord, and auto-pause inside fullscreen games or excluded apps.",
+    icon: Settings,
+    title: "Per-App Profiles & Game Auto-Pause",
+    body: "Swap top button layouts automatically across browsers, media players, Zoom, Teams, or Discord, and auto-pause inside fullscreen games or excluded apps.",
     badge: "Per-App Logic",
   },
   {
-    icon: Sparkles,
-    title: "6. Precision Raw Input + Universal Fallback",
-    body: "Reads native Windows Precision Touchpad HID coordinates (Usage Page 0x0D / 0x05) for responsive zone tracking, with automatic Universal fallback on older touchpads.",
+    icon: Code2,
+    title: "Precision Raw Input + Universal Fallback",
+    body: "Reads native Windows Precision Touchpad HID coordinates (Usage Page 0x0D / 0x05) for accurate zone tracking, with automatic Universal fallback on older touchpads.",
     badge: "Raw Input HID",
   },
 ];
@@ -260,44 +260,46 @@ export default function TouchpadPilotPage() {
         </div>
       </section>
 
-      {/* SECTION 3: 4-Item Value Strip */}
-      <section className={styles.valueStripBand} aria-label="Key Highlights">
+      {/* SECTION 3: Technical Credibility Strip */}
+      <section className={styles.valueStripBand} aria-label="Technical highlights">
         <div className={styles.tpContainer}>
           <div className={styles.valueStripGrid}>
             <div className={styles.valueStripItem}>
               <span className={styles.valueStripIcon} aria-hidden="true">
-                <Sliders size={15} />
+                <ShieldCheck size={20} />
               </span>
               <div>
-                <strong>Always-On Edge Sliders</strong>
-                <span>Left edge brightness, right volume, bottom seek</span>
+                <strong>Zero Admin Rights Needed</strong>
+                <span>Installs cleanly to your user profile in seconds</span>
               </div>
             </div>
             <div className={styles.valueStripItem}>
               <span className={styles.valueStripIcon} aria-hidden="true">
-                <MousePointerClick size={15} />
+                <Cpu size={20} />
               </span>
               <div>
-                <strong>Center Stays Untouched</strong>
-                <span>Normal cursor control and 2-finger scroll stay native</span>
+                <strong className={styles.tabular}>
+                  {TOUCHPAD_PILOT_CONFIG.installerSize} Lightweight Footprint
+                </strong>
+                <span>Native .NET 4.8 build with no heavy runtimes</span>
               </div>
             </div>
             <div className={styles.valueStripItem}>
               <span className={styles.valueStripIcon} aria-hidden="true">
-                <Volume2 size={15} />
+                <Settings size={20} />
               </span>
               <div>
-                <strong>Auto-Hide Floating HUD</strong>
-                <span>Appears while sliding, vanishes when released</span>
+                <strong>Precision Raw Input Engine</strong>
+                <span>HID zone tracking + Universal fallback for older laptops</span>
               </div>
             </div>
             <div className={styles.valueStripItem}>
               <span className={styles.valueStripIcon} aria-hidden="true">
-                <ShieldCheck size={15} />
+                <Lock size={20} />
               </span>
               <div>
-                <strong>Local &amp; Offline-Licensed</strong>
-                <span>No keylogging, no tracking, instant TP1... key</span>
+                <strong>Offline Cryptographic Licensing</strong>
+                <span>Verify your TP1... key locally without always-on DRM</span>
               </div>
             </div>
           </div>
@@ -309,43 +311,64 @@ export default function TouchpadPilotPage() {
         <div className={styles.tpContainer}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              Stop hunting for Fn keys and tiny system-tray sliders
+              Stop hunting for Fn keys and tiny system tray sliders
             </h2>
             <p className={styles.sectionLead}>
-              Built for one-handed speed while browsing, watching video, or
-              switching between calls and full-screen work.
+              Every time you adjust brightness, mute a Zoom call, or skip 10
+              seconds in a video, Windows forces your hand off the touchpad.
+              Touchpad Pilot puts those controls right under your fingers.
             </p>
           </div>
 
           <div className={styles.compareGrid}>
             <div className={styles.compareCardMuted}>
               <div className={styles.compareCardHeader}>
-                <h3>Default Windows touchpad</h3>
+                <h3>Default Windows Touchpad</h3>
               </div>
               <ul className={styles.compareList}>
                 <li>
                   <span className={styles.xCircleIcon} aria-hidden="true">
-                    <X size={12} />
+                    <X size={13} />
                   </span>
-                  <span>Reaching for small Fn combinations in dark rooms</span>
+                  <span>
+                    Reach for top-row Fn keys or open Action Center just to
+                    change brightness or volume
+                  </span>
                 </li>
                 <li>
                   <span className={styles.xCircleIcon} aria-hidden="true">
-                    <X size={12} />
+                    <X size={13} />
                   </span>
-                  <span>Clicking into the taskbar tray just to adjust speaker volume</span>
+                  <span>
+                    Scramble to find the mute button in Zoom, Teams, or Discord
+                    during calls
+                  </span>
                 </li>
                 <li>
                   <span className={styles.xCircleIcon} aria-hidden="true">
-                    <X size={12} />
+                    <X size={13} />
                   </span>
-                  <span>Tabbing back to Zoom, Teams, or Discord to mute your microphone</span>
+                  <span>
+                    Miss the tiny progress bar when scrubbing videos or tutorials
+                  </span>
                 </li>
                 <li>
                   <span className={styles.xCircleIcon} aria-hidden="true">
-                    <X size={12} />
+                    <X size={13} />
                   </span>
-                  <span>Fiddling with tiny player progress bars during video playback</span>
+                  <span>
+                    Same locked gesture set in every app—no browser or
+                    media-specific shortcuts
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.xCircleIcon} aria-hidden="true">
+                    <X size={13} />
+                  </span>
+                  <span>
+                    No way to auto-pause custom touchpad behavior when launching
+                    fullscreen games
+                  </span>
                 </li>
               </ul>
             </div>
@@ -353,32 +376,53 @@ export default function TouchpadPilotPage() {
             <div className={styles.compareCardFix}>
               <div className={styles.compareCardHeader}>
                 <h3>Touchpad Pilot</h3>
-                <span className={styles.fixBadge}>Built-in Fix</span>
+                <span className={styles.fixBadge}>Native Utility</span>
               </div>
               <ul className={styles.compareList}>
                 <li>
                   <span className={styles.checkCircleIcon} aria-hidden="true">
-                    <Check size={12} />
+                    <Check size={13} />
                   </span>
-                  <span>Glide up or down the left or right edge without leaving the touchpad</span>
+                  <span>
+                    Slide left edge for brightness and right edge for master
+                    volume anytime
+                  </span>
                 </li>
                 <li>
                   <span className={styles.checkCircleIcon} aria-hidden="true">
-                    <Check size={12} />
+                    <Check size={13} />
                   </span>
-                  <span>Tap the top-right corner anytime for instant microphone mute</span>
+                  <span>
+                    Tap one corner to mute/unmute your active microphone with
+                    live call status
+                  </span>
                 </li>
                 <li>
                   <span className={styles.checkCircleIcon} aria-hidden="true">
-                    <Check size={12} />
+                    <Check size={13} />
                   </span>
-                  <span>Slide the bottom strip to scrub YouTube, browsers, and media players</span>
+                  <span>
+                    Scrub media smoothly along the bottom strip or lock cursor
+                    with Ctrl/CapsLock
+                  </span>
                 </li>
                 <li>
                   <span className={styles.checkCircleIcon} aria-hidden="true">
-                    <Check size={12} />
+                    <Check size={13} />
                   </span>
-                  <span>Auto-swaps top shortcut profiles per focused Windows application</span>
+                  <span>
+                    Automatic per-app shortcut profiles for Chrome, media
+                    players, Zoom, Teams &amp; Discord
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.checkCircleIcon} aria-hidden="true">
+                    <Check size={13} />
+                  </span>
+                  <span>
+                    Auto-pauses automatically inside fullscreen games or any
+                    excluded app you pick
+                  </span>
                 </li>
               </ul>
             </div>
@@ -392,8 +436,8 @@ export default function TouchpadPilotPage() {
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Inside the native Windows app</h2>
             <p className={styles.sectionLead}>
-              Configure HUD appearance, tune zone widths, customize every corner
-              and top strip button, and assign per-app shortcut profiles.
+              Configure edge widths, fine-tune swipe sensitivity, remap corners,
+              and assign per-app profiles in seconds.
             </p>
           </div>
           <TouchpadPilotScreenshots />
@@ -403,13 +447,13 @@ export default function TouchpadPilotPage() {
       {/* SECTION 6: Features Grid */}
       <section id="features" className={styles.bandWhite}>
         <div className={styles.tpContainer}>
-          <div className={styles.sectionHeader}>
+          <div className={styles.sectionHeaderLeft}>
             <h2 className={styles.sectionTitle}>
               Built for fast hardware control without getting in your way
             </h2>
             <p className={styles.sectionLead}>
-              Powered by native Windows Precision Touchpad Raw Input so ordinary
-              pointer movement and multi-finger scrolling remain untouched.
+              Every detail is engineered around Windows Precision Touchpad Raw
+              Input so ordinary pointing always feels native.
             </p>
           </div>
 
@@ -420,7 +464,7 @@ export default function TouchpadPilotPage() {
                 <article key={feat.title} className={styles.featureCard}>
                   <div className={styles.featureHeaderRow}>
                     <div className={styles.featureIcon}>
-                      <Icon size={17} aria-hidden="true" />
+                      <Icon size={20} aria-hidden="true" />
                     </div>
                     <span className={styles.featureBadge}>{feat.badge}</span>
                   </div>
@@ -433,20 +477,23 @@ export default function TouchpadPilotPage() {
 
           <div className={styles.featureBannerCard}>
             <div className={styles.featureBannerLeft}>
-              <div className={styles.featureIcon}>
-                <FileArchive size={17} aria-hidden="true" />
-              </div>
               <div>
-                <h3>7. Built-In Updater &amp; 1-Click Bug Report</h3>
+                <div className={styles.featureBannerHeader}>
+                  <span className={`${styles.featureBannerTag} ${styles.tabular}`}>
+                    v{TOUCHPAD_PILOT_CONFIG.version} Updater
+                  </span>
+                  <h3>Built-In SHA-256 Verified Updater &amp; 1-Click Bug Report</h3>
+                </div>
                 <p>
-                  Verifies SHA-256 release manifests before updating, and exports a
-                  sanitized local diagnostic .zip (license keys excluded) ready for{" "}
+                  Verifies release manifests with SHA-256 checksums before
+                  updating, and exports a sanitized local diagnostic .zip
+                  (license keys automatically excluded) ready to email{" "}
                   {TOUCHPAD_PILOT_CONFIG.supportEmail}.
                 </p>
               </div>
             </div>
             <a href="/touchpadpilot/version.json" className={styles.inlineActionLink}>
-              View version.json &rarr;
+              View version.json manifest &rarr;
             </a>
           </div>
         </div>
@@ -468,7 +515,9 @@ export default function TouchpadPilotPage() {
 
           <div className={styles.downloadGrid}>
             <div className={styles.downloadCardPrimary}>
-              <span className={styles.downloadTag}>Recommended</span>
+              <span className={styles.downloadTag}>
+                Recommended &bull; Full Offline Installer
+              </span>
               <h3>Touchpad Pilot Installer (Inno Setup)</h3>
               <p className={styles.downloadDesc}>
                 Full self-contained offline installer (
@@ -476,12 +525,13 @@ export default function TouchpadPilotPage() {
                   {TOUCHPAD_PILOT_CONFIG.installerSize}
                 </span>
                 ) with Start Menu shortcut, optional Launch at Sign-In toggle, and
-                a clean Windows uninstaller.
+                a clean standard Windows uninstaller.
               </p>
               <a
                 href={TOUCHPAD_PILOT_CONFIG.installerUrl}
                 download
                 className={`${styles.btnPrimary} ${styles.btnLarge}`}
+                style={{ width: "100%" }}
               >
                 <Download size={17} aria-hidden="true" />
                 <span className={styles.tabular}>
@@ -524,6 +574,7 @@ export default function TouchpadPilotPage() {
                 href={TOUCHPAD_PILOT_CONFIG.webInstallerUrl}
                 download
                 className={`${styles.btnSecondary} ${styles.btnLarge}`}
+                style={{ width: "100%" }}
               >
                 <Download size={17} aria-hidden="true" />
                 <span className={styles.tabular}>
@@ -617,7 +668,7 @@ export default function TouchpadPilotPage() {
           <div className={styles.pricingGrid}>
             {/* Free Trial Card */}
             <div className={styles.pricingCard}>
-              <span className={styles.downloadAltTag}>Evaluate First</span>
+              <span className={styles.downloadAltTag}>Evaluate Everything First</span>
               <h3 className={styles.pricingTitle}>14-Day Free Trial</h3>
               <div className={`${styles.priceRow} ${styles.tabular}`}>
                 <span className={styles.priceAmount}>$0</span>
@@ -635,7 +686,7 @@ export default function TouchpadPilotPage() {
                 </li>
                 <li>
                   <Check size={16} className={styles.checkIcon} aria-hidden="true" />
-                  <span>4 Edge Buttons + 5 Top Overlay Action Pills</span>
+                  <span>4 Customizable Edge Corners + 5 Top Action Pills</span>
                 </li>
                 <li>
                   <Check size={16} className={styles.checkIcon} aria-hidden="true" />
@@ -660,7 +711,7 @@ export default function TouchpadPilotPage() {
 
             {/* Pro Card */}
             <div className={styles.pricingCardFeatured}>
-              <span className={styles.downloadTag}>Recommended</span>
+              <span className={styles.downloadTag}>Pro Annual License</span>
               <h3 className={styles.pricingTitle}>Touchpad Pilot Pro</h3>
               <div className={`${styles.priceRow} ${styles.tabular}`}>
                 <span className={styles.priceAmount}>$12</span>
@@ -686,7 +737,7 @@ export default function TouchpadPilotPage() {
                 </li>
                 <li>
                   <Check size={16} className={styles.checkIcon} aria-hidden="true" />
-                  <span>14-Day Money-Back Guarantee (help@tryandrate.com)</span>
+                  <span>14-Day Money-Back Guarantee ({TOUCHPAD_PILOT_CONFIG.supportEmail})</span>
                 </li>
               </ul>
 
@@ -705,34 +756,37 @@ export default function TouchpadPilotPage() {
                 <div className={styles.checkoutNotice}>
                   <ShieldCheck size={18} aria-hidden="true" />
                   <span>
-                    Merchant checkout integration (Dodo Payments / Paddle) goes
-                    live once merchant verification completes. Download and enjoy
-                    the full 14-day trial right now—zero card needed.
+                    Secure Merchant of Record checkout (Dodo Payments / Paddle)
+                    goes live once merchant verification completes. Download and
+                    enjoy the full 14-day free trial immediately—zero card
+                    needed.
                   </span>
                 </div>
               )}
-
-              <div className={styles.fulfillmentBox}>
-                <strong>Fulfillment &amp; Activation:</strong> Immediately after
-                payment confirmation, your signed offline license key (
-                <code>TP1...</code>) is delivered by email. Paste it once inside{" "}
-                <em>Touchpad Pilot &rarr; Licence &amp; Trial &rarr; Activate</em>{" "}
-                to unlock full access offline.
-              </div>
             </div>
           </div>
 
           <div className={styles.merchantMetaCard}>
-            <div>
-              Merchant of Record billing &amp; invoicing handled by Dodo Payments /
-              Paddle. Applicable local taxes/VAT are calculated automatically at
-              checkout.
+            <div className={styles.guaranteeRow}>
+              <ShieldCheck size={20} className={styles.guaranteeIcon} aria-hidden="true" />
+              <div>
+                <strong>14-Day Money-Back Guarantee + Offline Activation:</strong>{" "}
+                Immediately after payment confirmation, your signed{" "}
+                <code>TP1...</code> license key arrives by email—paste it once
+                inside{" "}
+                <em>Touchpad Pilot &rarr; Licence &amp; Trial &rarr; Activate</em>.{" "}
+                If it doesn&apos;t suit your laptop, email{" "}
+                <a href={`mailto:${TOUCHPAD_PILOT_CONFIG.supportEmail}`}>
+                  {TOUCHPAD_PILOT_CONFIG.supportEmail}
+                </a>{" "}
+                within 14 days for a full refund.
+              </div>
             </div>
             <div className={styles.pricingLegalLinks}>
               <Link href="/touchpadpilot/terms">Terms of Service</Link>
-              <span>&middot;</span>
+              <span aria-hidden="true">&bull;</span>
               <Link href="/touchpadpilot/privacy">Privacy Policy</Link>
-              <span>&middot;</span>
+              <span aria-hidden="true">&bull;</span>
               <Link href="/touchpadpilot/refund-policy">14-Day Refund Policy</Link>
             </div>
           </div>
@@ -751,8 +805,8 @@ export default function TouchpadPilotPage() {
           </div>
 
           <div className={styles.faqList}>
-            {FAQS.map((item) => (
-              <details key={item.question} className={styles.faqItem}>
+            {FAQS.map((item, idx) => (
+              <details key={item.question} open={idx === 0} className={styles.faqItem}>
                 <summary>
                   <span>{item.question}</span>
                   <ChevronDown size={17} className={styles.faqChevron} aria-hidden="true" />
@@ -769,9 +823,9 @@ export default function TouchpadPilotPage() {
         <div className={styles.tpContainer}>
           <div className={styles.finalCtaBox}>
             <h2>Try Touchpad Pilot on your laptop right now</h2>
-            <p>
-              Start your 14-day full-featured free trial with no credit card
-              required, backed by a 14-day money-back guarantee.
+            <p className={styles.tabular}>
+              {TOUCHPAD_PILOT_CONFIG.installerSize} clean installer, zero admin
+              rights needed, and 14 full days free with no credit card.
             </p>
             <div className={styles.finalCtaActions}>
               <a
@@ -780,12 +834,18 @@ export default function TouchpadPilotPage() {
                 className={`${styles.btnPrimary} ${styles.btnLarge}`}
               >
                 <Download size={17} aria-hidden="true" />
-                <span>Download Free Trial</span>
+                <span className={styles.tabular}>
+                  Download Free Trial ({TOUCHPAD_PILOT_CONFIG.installerSize})
+                </span>
               </a>
               <a href="#pricing" className={`${styles.btnSecondary} ${styles.btnLarge}`}>
                 <span className={styles.tabular}>Buy Pro — $12/year</span>
               </a>
             </div>
+            <p className={`${styles.finalCtaMono} ${styles.tabular}`}>
+              Windows 10 (1809+) &amp; 11 (64-bit) &bull; Offline TP1...
+              licensing &bull; 14-day money-back guarantee
+            </p>
           </div>
         </div>
       </section>
